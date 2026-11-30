@@ -295,6 +295,46 @@ progress::-moz-progress-bar { background: var(--teal); }
   .collection-menu { display: none !important; }
   .source-content { padding: 0; }
 }
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.case-card {
+  --case-ink: #174875;
+  --case-tint: #eaf3fb;
+  --case-line: #b6d2e8;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #fff;
+  border: 1px solid var(--case-line);
+  border-radius: 12px;
+}
+.case-jetsonhacks { --case-ink: #125c48; --case-tint: #e8f4ee; --case-line: #b9daca; }
+.case-gemini { --case-ink: #5b4088; --case-tint: #f0ebf9; --case-line: #d3c7e9; }
+.case-card-head {
+  color: var(--case-ink);
+  background: var(--case-tint);
+  border-radius: 11px 11px 0 0;
+  padding: 18px 19px 15px;
+}
+.case-role { font: 700 .75rem/1.35 var(--mono); margin-bottom: 8px; }
+.case-card h3 { font-size: clamp(1.37rem, 2.35vw, 2rem); letter-spacing: -.045em; margin-bottom: 5px; }
+.case-publisher { font-size: .79rem; }
+.case-body { display: flex; flex-direction: column; padding: 16px 19px; gap: 14px; font-size: .89rem; }
+.case-summary, .case-exercise p { margin: 0; }
+.case-exercise { border-left: 3px solid var(--case-line); padding-left: 12px; }
+.case-exercise h4 { color: var(--case-ink); margin: 0 0 5px; font-size: .84rem; }
+.case-links { display: flex; flex-wrap: wrap; gap: 5px 13px; align-items: baseline; margin-top: auto; padding-top: 6px; }
+.case-links a { color: var(--case-ink); font-size: .79rem; font-weight: 720; }
+@media (max-width: 760px) {
+  .case-grid { grid-template-columns: 1fr; gap: 11px; }
+  .case-card h3 { font-size: 1.6rem; }
+  .case-card-head { padding: 14px 16px 11px; }
+  .case-body { padding: 13px 16px; }
+}
+@media (max-width: 380px) {
+  .header-inner nav { gap: 11px; }
+}
+@media print {
+  .case-card { break-inside: avoid-page; }
+}
 </style>
 </head>
 <body id="top">
@@ -303,7 +343,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   <div class="wrap header-inner">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span> Robotics Field Guide</a>
     <nav aria-label="Main navigation">
-      <a href="#roadmap">Study paths</a><a href="#library">Source library</a><a href="#portfolio">Portfolio</a>
+      <a href="#roadmap">Study paths</a><a href="#in-practice">Case studies</a><a href="#library">Sources</a><a href="#portfolio">Portfolio</a>
     </nav>
   </div>
 </header>
@@ -621,6 +661,68 @@ progress::-moz-progress-bar { background: var(--teal); }
     </div>
   </div>
 
+  <section class="section" id="in-practice" aria-labelledby="practice-title">
+    <div class="section-head">
+      <div><h2 id="practice-title">Robotics in practice</h2><p>Study a real engineering workflow, bring up a sensor, or evaluate a robotics model.</p></div>
+    </div>
+    <div class="case-grid">
+      <article class="case-card case-openpilot" id="openpilot">
+        <div class="case-card-head">
+          <p class="case-role">Open-source driver assistance</p>
+          <h3>openpilot</h3>
+          <p class="case-publisher">comma.ai</p>
+        </div>
+        <div class="case-body">
+          <p class="case-summary">A production driver-assistance stack you can study through source code, recorded drives, and replay tools.</p>
+          <div class="case-exercise">
+            <h4>Try it</h4>
+            <p>Replay a public demo drive on a PC. Pick one camera or log event and trace it through the tools used to inspect driving data.</p>
+          </div>
+          <div class="case-links">
+            <a href="#library" data-library-collection="openpilot">openpilot sources <span aria-hidden="true">→</span></a>
+            <a href="https://docs.comma.ai/">Project docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="case-card case-jetsonhacks" id="jetsonhacks">
+        <div class="case-card-head">
+          <p class="case-role">Independent Jetson tutorials</p>
+          <h3>JetsonHacks</h3>
+          <p class="case-publisher">Jim Benson / JetsonHacks</p>
+        </div>
+        <div class="case-body">
+          <p class="case-summary">Hands-on articles and small utilities for bringing up Jetson boards, cameras, and peripherals.</p>
+          <div class="case-exercise">
+            <h4>Try it</h4>
+            <p>Enumerate a USB camera’s formats and frame rates, then capture one supported mode and record the module, JetPack version, and pixel format.</p>
+          </div>
+          <div class="case-links">
+            <a href="#library" data-library-collection="jetsonhacks">JetsonHacks sources <span aria-hidden="true">→</span></a>
+            <a href="https://jetsonhacks.com/">Tutorial site <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="case-card case-gemini" id="gemini">
+        <div class="case-card-head">
+          <p class="case-role">Embodied AI research</p>
+          <h3>Gemini Robotics</h3>
+          <p class="case-publisher">Google DeepMind</p>
+        </div>
+        <div class="case-body">
+          <p class="case-summary">Gemini Robotics 2.5 is a vision-language-action model rolling out to partners. The Gemini Robotics ER 2 preview API supports spatial and task reasoning.</p>
+          <div class="case-exercise">
+            <h4>Try it</h4>
+            <p>Give ER 2 a fixed set of tabletop images. Score whether it points to the named object and correctly identifies the completed task.</p>
+          </div>
+          <div class="case-links">
+            <a href="#library" data-library-collection="gemini">Gemini Robotics sources <span aria-hidden="true">→</span></a>
+            <a href="https://deepmind.google/models/gemini-robotics/">Model family <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
       <section class="section" id="library" aria-labelledby="library-title">
         <div class="section-head">
           <div><h2 id="library-title">Source library</h2><p>Choose a category to see where to start, then browse documentation, courses, books, and projects.</p></div>
@@ -640,6 +742,10 @@ progress::-moz-progress-bar { background: var(--teal); }
               <button type="button" aria-pressed="false" data-source-category="navigation"><span>Localization, SLAM &amp; Nav2</span><span class="collection-count" aria-hidden="true"></span></button>
               <button type="button" aria-pressed="false" data-source-category="vla"><span>Manipulation &amp; VLA</span><span class="collection-count" aria-hidden="true"></span></button>
               <button type="button" aria-pressed="false" data-source-category="production"><span>Firmware &amp; production</span><span class="collection-count" aria-hidden="true"></span></button>
+              <h3>Case studies</h3>
+              <button type="button" aria-pressed="false" data-source-category="openpilot"><span>openpilot</span><span class="collection-count" aria-hidden="true"></span></button>
+              <button type="button" aria-pressed="false" data-source-category="jetsonhacks"><span>JetsonHacks</span><span class="collection-count" aria-hidden="true"></span></button>
+              <button type="button" aria-pressed="false" data-source-category="gemini"><span>Gemini Robotics</span><span class="collection-count" aria-hidden="true"></span></button>
               <h3>Reference collections</h3>
               <button type="button" aria-pressed="false" data-source-category="companies"><span>Companies &amp; engineering</span><span class="collection-count" aria-hidden="true"></span></button>
               <button type="button" aria-pressed="false" data-source-category="universities"><span>Universities &amp; research</span><span class="collection-count" aria-hidden="true"></span></button>
@@ -1253,6 +1359,94 @@ progress::-moz-progress-bar { background: var(--teal); }
               </li>
             </ul>
           </details>
+          <details data-collection="openpilot">
+            <summary>openpilot</summary>
+            <p>Start with the replay guide, then read the logs documentation and inspect the same workflow in the repository. This is a case study in automotive driver assistance and reproducible debugging.</p>
+            <ul class="reading">
+              <li data-kind="Docs">
+                <a href="https://docs.comma.ai/">openpilot documentation ↗</a>
+                <small>comma.ai · Docs</small>
+                <span class="source-note">Read the project scope and the functions the driver-assistance system performs.</span>
+              </li>
+              <li data-kind="Repository">
+                <a href="https://github.com/commaai/openpilot">openpilot source code ↗</a>
+                <small>comma.ai · Repository</small>
+                <span class="source-note">Start with the README and developer tools to orient yourself in the repository.</span>
+              </li>
+              <li data-kind="Tutorial">
+                <a href="https://docs.comma.ai/how-to/replay-a-drive/">Replay a drive ↗</a>
+                <small>comma.ai · Tutorial</small>
+                <span class="source-note">Use the documented demo replay to inspect a recorded drive on a PC.</span>
+              </li>
+              <li data-kind="Docs">
+                <a href="https://docs.comma.ai/concepts/logs/">Log and video formats ↗</a>
+                <small>comma.ai · Docs</small>
+                <span class="source-note">Learn how recordings, video streams, and log readers are organized.</span>
+              </li>
+              <li data-kind="Repository">
+                <a href="https://github.com/commaai/openpilot/blob/master/openpilot/tools/sim/README.md">Simulation tools ↗</a>
+                <small>comma.ai · Repository</small>
+                <span class="source-note">Read the supported simulator setup and separate simulated inputs from recorded inputs.</span>
+              </li>
+            </ul>
+          </details>
+          <details data-collection="jetsonhacks">
+            <summary>JetsonHacks</summary>
+            <p>Use JetsonHacks for practical examples. Check NVIDIA’s Jetson Linux guide for the camera API and procedure for your particular JetPack and carrier board.</p>
+            <ul class="reading">
+              <li data-kind="Engineering hub" data-also-in="jetson">
+                <a href="https://jetsonhacks.com/">JetsonHacks tutorial site ↗</a>
+                <small>JetsonHacks · Engineering hub</small>
+                <span class="source-note">Browse independent Jetson board setup and peripheral projects.</span>
+              </li>
+              <li data-kind="Tutorial" data-also-in="camera">
+                <a href="https://jetsonhacks.com/2022/02/02/in-practice-usb-cameras-on-jetson/">USB cameras on Jetson ↗</a>
+                <small>JetsonHacks · Tutorial</small>
+                <span class="source-note">Learn UVC, V4L2 controls, and formats through a practical walkthrough. Check the publication date and your software stack.</span>
+              </li>
+              <li data-kind="Repository" data-also-in="camera">
+                <a href="https://github.com/jetsonhacks/camera-caps">camera-caps V4L2 utility ↗</a>
+                <small>JetsonHacks · Repository</small>
+                <span class="source-note">Inspect published V4L2 camera capabilities before choosing a capture mode.</span>
+              </li>
+              <li data-kind="Tutorial" data-also-in="camera">
+                <a href="https://jetsonhacks.com/2024/08/02/theia-cam-mipi-csi-camera/">THEIA-CAM MIPI/CSI bring-up ↗</a>
+                <small>JetsonHacks · Tutorial</small>
+                <span class="source-note">Read a specific Orin camera integration example and verify the vendor BSP for your board.</span>
+              </li>
+              <li data-kind="Docs">
+                <a href="https://docs.nvidia.com/jetson/index.html">Jetson Linux Developer Guide ↗</a>
+                <small>NVIDIA · Docs</small>
+                <span class="source-note">Check the supported camera setup and API for the Jetson Linux release on your device.</span>
+              </li>
+            </ul>
+          </details>
+          <details data-collection="gemini">
+            <summary>Gemini Robotics</summary>
+            <p>Start with the ER 2 API guide for spatial reasoning and progress checks. Read the Gemini Robotics 2.5 announcement separately to understand the action model and its partner rollout.</p>
+            <ul class="reading">
+              <li data-kind="Docs" data-also-in="vla">
+                <a href="https://deepmind.google/models/gemini-robotics/">Gemini Robotics model family ↗</a>
+                <small>Google DeepMind · Docs</small>
+                <span class="source-note">See the model lineup and the roles of the action and embodied reasoning models.</span>
+              </li>
+              <li data-kind="Docs" data-also-in="vla">
+                <a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/">Gemini Robotics 2.5 research announcement ↗</a>
+                <small>Google DeepMind · Docs</small>
+                <span class="source-note">Read about dexterity, evaluation, and the partner rollout of the action model.</span>
+              </li>
+              <li data-kind="Tutorial" data-also-in="vla">
+                <a href="https://ai.google.dev/gemini-api/docs/robotics-overview">Gemini Robotics ER 2 API quickstart ↗</a>
+                <small>Google AI for Developers · Tutorial</small>
+                <span class="source-note">Try the preview endpoint on image pointing, object localization, and task progress.</span>
+              </li>
+              <li data-kind="Docs" data-also-in="vla">
+                <a href="https://deepmind.google/models/model-cards/gemini-robotics-er-2/">Gemini Robotics ER 2 model card ↗</a>
+                <small>Google DeepMind · Docs</small>
+                <span class="source-note">Check evaluations, intended uses, and limitations before designing your own benchmark.</span>
+              </li>
+            </ul>
+          </details>
         </div>
       </section>
 
@@ -1468,7 +1662,7 @@ progress::-moz-progress-bar { background: var(--teal); }
       meta: item.querySelector("small").textContent,
       note: item.querySelector(".source-note").textContent,
       kind: item.dataset.kind,
-      collectionKeys: [collection],
+      collectionKeys: item.dataset.alsoIn ? [collection, item.dataset.alsoIn] : [collection],
     }));
   });
 
