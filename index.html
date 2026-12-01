@@ -361,35 +361,8 @@ progress::-moz-progress-bar { background: var(--teal); }
 .research-region:hover { background: #285466; border-color: #9de1cf; }
 .research-region h4 { color: #a4ead8; }
 .research-asia a:focus-visible { outline-color: #9de1cf; }
-.collection-group > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 42px;
-  margin: 4px 5px 1px;
-  padding: 9px 5px;
-  border-top: 1px solid var(--line);
-  list-style: none;
-  color: #1b4c42;
-  font-size: .95rem;
-  font-weight: 780;
-}
-.collection-group > summary::-webkit-details-marker { display: none; }
-.collection-group > summary::after {
-  content: "";
-  flex: 0 0 7px;
-  height: 7px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-}
-.collection-group[open] > summary::after { transform: rotate(225deg); }
-.collection-group > summary:hover { background: #eaf3ef; }
-.collection-group > button { margin-bottom: 1px; }
 @media (max-width: 760px) {
   .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .collection-group > summary { min-height: 44px; }
 }
 @media (max-width: 505px) {
   .research-grid, .research-regions { grid-template-columns: 1fr; }
@@ -398,6 +371,41 @@ progress::-moz-progress-bar { background: var(--teal); }
 }
 @media print {
   .research-card, .research-asia { break-inside: avoid-page; }
+}
+.source-subject-heading { margin: 4px 8px 8px; color: #1b4c42; font-size: 1rem; font-weight: 780; }
+.collection-menu nav { gap: 5px; }
+.collection-menu nav > button { padding: 9px 10px; min-height: 46px; }
+.collection-menu [data-source-category=""] { margin-bottom: 5px; }
+.topic-picker { margin: 0 0 15px; }
+.topic-picker h4 { margin: 0 0 7px; color: #1b4c42; font-size: .94rem; font-weight: 760; }
+.topic-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-list .small-button { font-size: .88rem; line-height: 1.3; }
+.topic-list [aria-pressed="true"] { background: #e0f0eb; color: #124a3f; border-color: #428577; }
+.case-source-scope { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 13px; }
+.case-source-scope .small-button { font-size: .88rem; }
+.library-controls { grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(150px, .75fr)); }
+.library-controls select {
+  appearance: none;
+  padding-right: 29px;
+  background-color: #fff;
+  background-image: linear-gradient(45deg, transparent 50%, #1b4c42 50%), linear-gradient(135deg, #1b4c42 50%, transparent 50%);
+  background-position: calc(100% - 15px) center, calc(100% - 9px) center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+@media (max-width: 1030px) {
+  .library-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .source-query-field { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .source-subject-heading { display: none; }
+  .topic-list .small-button { min-height: 44px; }
+}
+@media (max-width: 505px) {
+  .library-controls { grid-template-columns: 1fr; }
+}
+@media print {
+  .topic-picker, .case-source-scope { display: none !important; }
 }
 </style>
 </head>
@@ -502,7 +510,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Tutorial"><a href="https://cmake.org/cmake/help/latest/guide/tutorial/index.html">Modern CMake tutorial ↗</a><small>Kitware · Tutorial</small></li>
               <li data-kind="Docs"><a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines">C++ Core Guidelines ↗</a><small>Standard C++ Foundation authors · Docs</small></li>
             </ul>
-            <p class="stage-library"><a href="#library" data-library-collection="systems">C++, Python and systems sources ↗</a> · <a href="#library" data-library-collection="ros">ROS 2 sources ↗</a></p>
+            <p class="stage-library"><a href="#library" data-library-topic="systems">C++, Python and systems sources ↗</a> · <a href="#library" data-library-topic="ros">ROS 2 sources ↗</a></p>
             <label class="complete-area" hidden><input type="checkbox" data-stage="foundation"> Mark 01 complete</label>
           </div>
         </details>
@@ -532,7 +540,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Tutorial"><a href="https://gstreamer.freedesktop.org/documentation/tutorials/basic/index.html">GStreamer basic tutorials ↗</a><small>GStreamer project · Tutorial</small></li>
               <li data-kind="Tutorial"><a href="https://docs.ros.org/en/jazzy/p/camera_calibration/doc/tutorial_mono.html">ROS camera calibration how-to ↗</a><small>ROS Perception · image_pipeline · Tutorial</small></li>
             </ul>
-            <p class="stage-library"><a href="#library" data-library-collection="linux">Linux and kernel sources ↗</a> · <a href="#library" data-library-collection="camera">camera and vision sources ↗</a></p>
+            <p class="stage-library"><a href="#library" data-library-topic="linux">Linux and kernel sources ↗</a> · <a href="#library" data-library-topic="camera">camera and vision sources ↗</a></p>
             <label class="complete-area" hidden><input type="checkbox" data-stage="camera"> Mark 02 complete</label>
           </div>
         </details>
@@ -562,7 +570,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Tutorial"><a href="https://github.com/opencv/opencv/tree/4.x/doc/py_tutorials">OpenCV Python tutorials ↗</a><small>OpenCV project · Tutorial</small></li>
               <li data-kind="Repository"><a href="https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nitros">Isaac ROS NITROS ↗</a><small>NVIDIA · optional accelerated ROS transport · Repository</small></li>
             </ul>
-            <p class="stage-library"><a href="#library" data-library-collection="jetson">Jetson and GPU sources ↗</a> · <a href="#library" data-library-collection="camera">camera and vision sources ↗</a></p>
+            <p class="stage-library"><a href="#library" data-library-topic="jetson">Jetson and GPU sources ↗</a> · <a href="#library" data-library-topic="camera">camera and vision sources ↗</a></p>
             <label class="complete-area" hidden><input type="checkbox" data-stage="perception"> Mark 03 complete</label>
           </div>
         </details>
@@ -593,7 +601,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Tutorial"><a href="https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/sensors/mapping_localization/">Nav2 mapping and localization ↗</a><small>Nav2 documentation · Jazzy · Tutorial</small></li>
               <li data-kind="Repository"><a href="https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_visual_slam">Visual SLAM ↗</a><small>NVIDIA · optional visual-inertial branch · Repository</small></li>
             </ul>
-            <p class="stage-library"><a href="#library" data-library-collection="navigation">localization and navigation sources ↗</a></p>
+            <p class="stage-library"><a href="#library" data-library-topic="navigation">localization and navigation sources ↗</a></p>
             <label class="complete-area" hidden><input type="checkbox" data-stage="localization"> Mark 04 complete</label>
           </div>
         </details>
@@ -622,7 +630,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Docs"><a href="https://control.ros.org/jazzy/index.html">ROS 2 control documentation ↗</a><small>ros-controls community · Jazzy · Docs</small></li>
               <li data-kind="Tutorial"><a href="https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_simulator.html">TurtleBot 4 simulation</a><small>Clearpath Robotics · Tutorial</small></li>
             </ul>
-            <p class="stage-library"><a href="#library" data-library-collection="navigation">localization and navigation sources ↗</a> · <a href="#library" data-library-collection="simulation">Simulation sources</a></p>
+            <p class="stage-library"><a href="#library" data-library-topic="navigation">localization and navigation sources ↗</a> · <a href="#library" data-library-topic="simulation">Simulation sources</a></p>
             <label class="complete-area" hidden><input type="checkbox" data-stage="navigation"> Mark 05 complete</label>
           </div>
         </details>
@@ -651,7 +659,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Tutorial"><a href="https://huggingface.co/docs/lerobot/main/act">ACT imitation-learning baseline ↗</a><small>Hugging Face · LeRobot · Tutorial</small></li>
               <li data-kind="Docs"><a href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab learning and simulation ↗</a><small>NVIDIA · optional simulation environment · Docs</small></li>
             </ul>
-            <p class="stage-library"><a href="#library" data-library-collection="vla">manipulation and VLA sources ↗</a></p>
+            <p class="stage-library"><a href="#library" data-library-topic="arms">Arm motion and teleoperation sources</a></p>
             <label class="complete-area" hidden><input type="checkbox" data-stage="manipulation"> Mark 06 complete</label>
           </div>
         </details>
@@ -684,7 +692,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Repository"><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO manipulation benchmark ↗</a><small>Lifelong Robot Learning researchers · Repository</small></li>
               <li data-kind="Repository"><a href="https://github.com/robodhruv/visualnav-transformer">Visual Navigation Transformer models ↗</a><small>VisualNav researchers · optional mobile branch · Repository</small></li>
             </ul>
-            <p class="stage-library"><a href="#library" data-library-collection="vla">manipulation and VLA sources ↗</a> · <a href="#library" data-library-collection="datasets">Datasets and benchmarks</a></p>
+            <p class="stage-library"><a href="#library" data-library-topic="vla">manipulation and VLA sources ↗</a> · <a href="#library" data-library-topic="datasets">Datasets and benchmarks</a></p>
             <label class="complete-area" hidden><input type="checkbox" data-stage="vla"> Mark 07 complete</label>
           </div>
         </details>
@@ -716,7 +724,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Docs"><a href="https://arm-software.github.io/CMSIS_6/latest/General/index.html">Arm CMSIS documentation ↗</a><small>Arm · Docs</small></li>
               <li data-kind="Docs"><a href="https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html">AWS IoT Core MQTT ↗</a><small>Amazon Web Services · Docs</small></li>
             </ul>
-            <p class="stage-library"><a href="#library" data-library-collection="production">firmware and production sources ↗</a> · <a href="#library" data-library-collection="hardware-engineering">Hardware and actuator sources</a></p>
+            <p class="stage-library"><a href="#library" data-library-topic="production">Firmware sources</a> · <a href="#library" data-library-topic="deployment">Deployment sources</a> · <a href="#library" data-library-topic="hardware-engineering">Hardware and actuator sources</a></p>
             <label class="complete-area" hidden><input type="checkbox" data-stage="production"> Mark 08 complete</label>
           </div>
         </details>
@@ -727,42 +735,38 @@ progress::-moz-progress-bar { background: var(--teal); }
 
   <section class="section" id="research" aria-labelledby="research-title">
     <div class="section-head">
-      <div><h2 id="research-title">Explore the robotics stack</h2><p>Choose the engineering problem you’re working on to find relevant original documentation, datasets, courses and project resources.</p></div>
+      <div><h2 id="research-title">Explore the robotics stack</h2><p>Choose the part of the robot you’re working on to find documentation, datasets, courses and project resources.</p></div>
     </div>
     <div class="research-grid">
-      <a class="research-card" href="#library" data-library-collection="datasets" style="--research-accent: #60428d">
-        <h3>Robot learning &amp; data</h3>
-        <p>Compare action formats, robot embodiments and evaluation splits for a VLA or imitation-learning project.</p>
+      <a class="research-card" href="#library" data-library-domain="software" style="--research-accent: #246956">
+        <h3>Software &amp; embedded systems</h3>
+        <p>Programming, Linux drivers, ROS 2 middleware, firmware and deployment.</p>
       </a>
-      <a class="research-card" href="#library" data-library-collection="simulation" style="--research-accent: #3457a7">
-        <h3>Simulation &amp; sim-to-real</h3>
-        <p>Choose Gazebo for ROS integration, MuJoCo for contact physics, or Isaac for synthetic sensing and policy training.</p>
+      <a class="research-card" href="#library" data-library-domain="sensing" style="--research-accent: #3457a7">
+        <h3>Sensing &amp; edge computing</h3>
+        <p>Camera integration, computer vision, Jetson, CUDA and TensorRT.</p>
       </a>
-      <a class="research-card" href="#library" data-library-collection="control" style="--research-accent: #2d5a89">
-        <h3>Dynamics, control &amp; estimation</h3>
-        <p>Study kinematics, model dynamics and test a controller or estimator against a simulated robot.</p>
+      <a class="research-card" href="#library" data-library-domain="design" style="--research-accent: #88501b">
+        <h3>Robot design &amp; control</h3>
+        <p>Sensors, actuators, kinematics, dynamics and simulation.</p>
       </a>
-      <a class="research-card" href="#library" data-library-collection="hardware-engineering" style="--research-accent: #88501b">
-        <h3>Hardware, sensors &amp; actuators</h3>
-        <p>Find documented sensors, motor-control stacks, development boards and robot platforms for bench work.</p>
+      <a class="research-card" href="#library" data-library-domain="autonomy" style="--research-accent: #2f6758">
+        <h3>Navigation &amp; system integration</h3>
+        <p>Localization, Nav2, automotive autonomy, industrial systems and fleets.</p>
       </a>
-      <a class="research-card" href="#library" data-library-collection="industry" style="--research-accent: #2f6758">
-        <h3>Industrial, fleet &amp; field robotics</h3>
-        <p>Explore cobot interfaces, fleet coordination, driving simulation and field robot integration.</p>
-      </a>
-      <a class="research-card" href="#library" data-library-collection="engineering" style="--research-accent: #5e5879">
-        <h3>Engineering articles &amp; portals</h3>
-        <p>Read benchmarks and implementation write-ups from engineering teams, then reproduce one measurement.</p>
+      <a class="research-card" href="#library" data-library-domain="learning" style="--research-accent: #60428d">
+        <h3>Manipulation &amp; robot learning</h3>
+        <p>Arm motion, teleoperation, imitation learning, VLA policies and datasets.</p>
       </a>
     </div>
     <div class="research-asia">
-      <h3>Asian research by publisher</h3>
+      <h3>Browse by publisher region</h3>
       <div class="research-regions">
-        <a class="research-region" href="#library" id="china-sources" data-library-collection="china">
+        <a class="research-region" href="#library" id="china-sources" data-library-region="china">
           <h4>China</h4>
           <p>VLA datasets, university labs, legged platforms and embedded developer resources.</p>
         </a>
-        <a class="research-region" href="#library" id="singapore-sources" data-library-collection="singapore">
+        <a class="research-region" href="#library" id="singapore-sources" data-library-region="singapore">
           <h4>Singapore</h4>
           <p>NUS and NTU research, applied projects and industrial robotics training.</p>
         </a>
@@ -788,7 +792,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <p>Replay a public demo drive on a PC. Pick one camera or log event and trace it through the tools used to inspect driving data.</p>
           </div>
           <div class="case-links">
-            <a href="#library" data-library-collection="openpilot">openpilot sources <span aria-hidden="true">→</span></a>
+            <a href="#library" data-library-case="openpilot">openpilot sources <span aria-hidden="true">→</span></a>
             <a href="https://docs.comma.ai/">Project docs <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -806,7 +810,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <p>Enumerate a USB camera’s formats and frame rates, then capture one supported mode and record the module, JetPack version, and pixel format.</p>
           </div>
           <div class="case-links">
-            <a href="#library" data-library-collection="jetsonhacks">JetsonHacks sources <span aria-hidden="true">→</span></a>
+            <a href="#library" data-library-case="jetsonhacks">JetsonHacks sources <span aria-hidden="true">→</span></a>
             <a href="https://jetsonhacks.com/">Tutorial site <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -824,7 +828,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <p>Give ER 2 a fixed set of tabletop images. Score whether it points to the named object and correctly identifies the completed task.</p>
           </div>
           <div class="case-links">
-            <a href="#library" data-library-collection="gemini">Gemini Robotics sources <span aria-hidden="true">→</span></a>
+            <a href="#library" data-library-case="gemini">Gemini Robotics sources <span aria-hidden="true">→</span></a>
             <a href="https://deepmind.google/models/gemini-robotics/">Model family <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -834,62 +838,34 @@ progress::-moz-progress-bar { background: var(--teal); }
 
       <section class="section" id="library" aria-labelledby="library-title">
         <div class="section-head">
-          <div><h2 id="library-title">Source library</h2><p>Choose a category for a starting point. Search titles, publishers and study notes, or filter by resource type.</p></div>
+          <div><h2 id="library-title">Source library</h2><p>Choose an engineering subject, then narrow by topic, resource type or publisher region.</p></div>
         </div>
         <div class="library-panel" hidden>
           <details class="collection-menu" open>
-            <summary>Categories <span id="mobile-category">All sources</span></summary>
-            <nav aria-label="Source categories">
-              <button type="button" aria-pressed="true" data-source-category=""><span>All sources</span><span class="collection-count" aria-hidden="true"></span></button>
-              <details class="collection-group" open>
-                <summary>Core engineering</summary>
-                <button type="button" aria-pressed="false" data-source-category="systems"><span>C++, Python &amp; systems</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="ros"><span>ROS 2 engineering</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="linux"><span>Embedded Linux &amp; kernel</span><span class="collection-count" aria-hidden="true"></span></button>
-              </details>
-              <details class="collection-group" open>
-                <summary>Specialties</summary>
-                <button type="button" aria-pressed="false" data-source-category="jetson"><span>Jetson, CUDA &amp; GPU</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="camera"><span>Cameras &amp; perception</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="navigation"><span>Localization, SLAM &amp; Nav2</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="vla"><span>Manipulation &amp; VLA</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="production"><span>Firmware &amp; production</span><span class="collection-count" aria-hidden="true"></span></button>
-              </details>
-              <details class="collection-group">
-                <summary>Research topics</summary>
-                <button type="button" aria-pressed="false" data-source-category="datasets"><span>Learning data &amp; benchmarks</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="simulation"><span>Simulation &amp; sim-to-real</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="control"><span>Dynamics, control &amp; estimation</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="hardware-engineering"><span>Hardware, sensors &amp; actuators</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="industry"><span>Industrial, fleet &amp; field robotics</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="engineering"><span>Engineering articles &amp; portals</span><span class="collection-count" aria-hidden="true"></span></button>
-              </details>
-              <details class="collection-group">
-                <summary>Asia</summary>
-                <button type="button" aria-pressed="false" data-source-category="china"><span>China</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="singapore"><span>Singapore</span><span class="collection-count" aria-hidden="true"></span></button>
-              </details>
-              <details class="collection-group">
-                <summary>Case studies</summary>
-                <button type="button" aria-pressed="false" data-source-category="openpilot"><span>openpilot</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="jetsonhacks"><span>JetsonHacks</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="gemini"><span>Gemini Robotics</span><span class="collection-count" aria-hidden="true"></span></button>
-              </details>
-              <details class="collection-group">
-                <summary>Reference collections</summary>
-                <button type="button" aria-pressed="false" data-source-category="companies"><span>Companies &amp; engineering</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="universities"><span>Universities &amp; research</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="repositories"><span>Open-source repositories</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="hardware"><span>Hardware bring-up</span><span class="collection-count" aria-hidden="true"></span></button>
-                <button type="button" aria-pressed="false" data-source-category="platform"><span>Platform compatibility</span><span class="collection-count" aria-hidden="true"></span></button>
-              </details>
+            <summary>Subjects <span id="mobile-category">All subjects</span></summary>
+            <nav aria-label="Engineering subjects">
+              <h3 class="source-subject-heading">Engineering subjects</h3>
+              <button type="button" aria-pressed="true" data-domain=""><span>All subjects</span><span class="collection-count" aria-hidden="true"></span></button>
+              <button type="button" aria-pressed="false" data-domain="software" data-domain-topics="systems linux ros production deployment"><span>Software &amp; embedded systems</span><span class="collection-count" aria-hidden="true"></span></button>
+              <button type="button" aria-pressed="false" data-domain="sensing" data-domain-topics="camera jetson"><span>Sensing &amp; edge computing</span><span class="collection-count" aria-hidden="true"></span></button>
+              <button type="button" aria-pressed="false" data-domain="design" data-domain-topics="hardware-engineering control simulation"><span>Robot design &amp; control</span><span class="collection-count" aria-hidden="true"></span></button>
+              <button type="button" aria-pressed="false" data-domain="autonomy" data-domain-topics="navigation driving industry"><span>Navigation &amp; system integration</span><span class="collection-count" aria-hidden="true"></span></button>
+              <button type="button" aria-pressed="false" data-domain="learning" data-domain-topics="arms vla datasets"><span>Manipulation &amp; robot learning</span><span class="collection-count" aria-hidden="true"></span></button>
             </nav>
           </details>
           <div class="source-content">
             <h3 id="source-title">All sources</h3>
+            <div class="topic-picker" id="topic-picker" hidden>
+              <h4 id="topic-heading">Topics</h4>
+              <div class="topic-list" id="source-topics" role="group" aria-labelledby="topic-heading"></div>
+            </div>
+            <div class="case-source-scope" id="case-source-scope" hidden>
+              <a href="#in-practice">Case studies</a>
+              <button type="button" class="small-button" id="clear-case">Show all subject sources</button>
+            </div>
             <p class="library-guide" id="source-guide" hidden></p>
             <div class="library-controls">
-              <label for="source-query"><span id="source-query-label">Search this library</span>
+              <label for="source-query" class="source-query-field"><span id="source-query-label">Search sources</span>
                 <input id="source-query" type="search" placeholder="Try TensorRT, MIT, AMCL or LeRobot">
               </label>
               <label for="source-kind">Resource type
@@ -907,6 +883,13 @@ progress::-moz-progress-bar { background: var(--teal); }
                   <option value="Hardware guide">Hardware guides</option>
                 </select>
               </label>
+              <label for="source-region">Publisher region
+                <select id="source-region">
+                  <option value="">All publishers</option>
+                  <option value="china">China</option>
+                  <option value="singapore">Singapore</option>
+                </select>
+              </label>
             </div>
             <p class="library-count" id="source-count" role="status"></p>
             <div id="source-list"></div>
@@ -914,8 +897,8 @@ progress::-moz-progress-bar { background: var(--teal); }
           </div>
         </div>
         <div class="library-catalog">
-          <details data-collection="systems">
-            <summary>01 · C++, Python &amp; systems programming</summary>
+          <details data-topic="systems">
+            <summary>Programming &amp; tooling</summary>
             <p>Start with MIT’s Missing Semester and the Python tutorial. Build a small C++ program with CMake, then use GDB and a memory checker to investigate a failure.</p>
             <ul class="reading">
               <li data-kind="Course">
@@ -968,10 +951,15 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Anthony Williams · Manning · Book</small>
                 <span class="source-note">Study shared state, synchronization and the memory model after mastering RAII. Commercial book.</span>
               </li>
+              <li data-kind="Docs" data-topics="deployment">
+                <a href="https://google.github.io/googletest/primer.html">GoogleTest primer ↗</a>
+                <small>Google · Docs</small>
+                <span class="source-note">Test parsing, timing logic and state machines independently of hardware.</span>
+              </li>
             </ul>
           </details>
-          <details data-collection="linux">
-            <summary>02 · Embedded Linux &amp; kernel engineering</summary>
+          <details data-topic="linux">
+            <summary>Linux &amp; device drivers</summary>
             <p>Work through Bootlin’s embedded Linux materials, then use its driver training for a practical kernel lab. Check APIs against the kernel shipped with your board.</p>
             <ul class="reading">
               <li data-kind="Course">
@@ -1026,120 +1014,8 @@ progress::-moz-progress-bar { background: var(--teal); }
               </li>
             </ul>
           </details>
-          <details data-collection="jetson">
-            <summary>03 · Jetson, CUDA &amp; GPU computing</summary>
-            <p>Pick your JetPack version first. Learn to profile a small CUDA workload, then build a TensorRT engine and time the complete ROS perception pipeline.</p>
-            <ul class="reading">
-              <li data-kind="Tutorial">
-                <a href="https://developer.nvidia.com/embedded/learn/tutorials">Jetson learning tutorials ↗</a>
-                <small>NVIDIA Developer · Tutorial</small>
-                <span class="source-note">Use a board-compatible setup guide, then try an embedded AI workload.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.nvidia.com/jetson/index.html">Jetson Linux Developer Guide ↗</a>
-                <small>NVIDIA · Docs</small>
-                <span class="source-note">Choose the release that matches your JetPack and carrier.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://developer.nvidia.com/embedded/jetpack">JetPack SDK ↗</a>
-                <small>NVIDIA Developer · Docs</small>
-                <span class="source-note">Identify the Jetson Linux release and bundled CUDA and TensorRT versions.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.nvidia.com/cuda/">CUDA documentation ↗</a>
-                <small>NVIDIA · Docs</small>
-                <span class="source-note">Start with the Programming Guide and use the version matching your toolkit.</span>
-              </li>
-              <li data-kind="Course">
-                <a href="https://www.nvidia.com/en-us/training/self-paced-courses/">CUDA education and training ↗</a>
-                <small>NVIDIA Developer · Course</small>
-                <span class="source-note">Choose a self-paced or instructor-led exercise in GPU programming.</span>
-              </li>
-              <li data-kind="Tutorial">
-                <a href="https://developer.nvidia.com/tensorrt-getting-started">TensorRT developer resources ↗</a>
-                <small>NVIDIA Developer · Tutorial</small>
-                <span class="source-note">Set up the SDK and run a sample before exporting your own model.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/">TensorRT documentation ↗</a>
-                <small>NVIDIA · Docs</small>
-                <span class="source-note">Find compatibility, quantization and deployment instructions for your installed version.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://developer.nvidia.com/nsight-systems">Nsight Systems ↗</a>
-                <small>NVIDIA Developer · Docs</small>
-                <span class="source-note">Use a timeline to see copies, CUDA kernels and CPU stalls together.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://developer.nvidia.com/nsight-compute">Nsight Compute ↗</a>
-                <small>NVIDIA Developer · Docs</small>
-                <span class="source-note">Inspect a CUDA kernel after the system trace identifies a bottleneck.</span>
-              </li>
-              <li data-kind="Book">
-                <a href="https://www.informit.com/store/cuda-by-example-an-introduction-to-general-purpose-9780131387683">CUDA by Example ↗</a>
-                <small>Jason Sanders and Edward Kandrot · Addison-Wesley · Book</small>
-                <span class="source-note">Learn core parallel programming patterns. Use current CUDA samples for build instructions. Commercial book.</span>
-              </li>
-              <li data-kind="Book">
-                <a href="https://bcs.wiley.com/he-bcs/Books?action=contents&amp;bcsId=9406&amp;itemId=1118739329">Professional CUDA C Programming ↗</a>
-                <small>Cheng, Grossman and McKercher · Wiley · Book</small>
-                <span class="source-note">Read the chapters on memory, streams and performance, then validate on current hardware. Commercial book.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="camera">
-            <summary>04 · Camera drivers, vision &amp; perception</summary>
-            <p>Capture a known-good stream with V4L2 and GStreamer, calibrate it, then apply a small OpenCV or PyTorch model. Read the Jetson driver guide when moving to CSI bring-up.</p>
-            <ul class="reading">
-              <li data-kind="Docs">
-                <a href="https://docs.kernel.org/userspace-api/media/index.html">V4L2 and Media Controller API ↗</a>
-                <small>Linux kernel project · Docs</small>
-                <span class="source-note">Learn capture formats, streaming buffers and media graphs from the userspace interface.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.kernel.org/driver-api/media/index.html">Linux media subsystem driver documentation ↗</a>
-                <small>Linux kernel project · Docs</small>
-                <span class="source-note">Study subdevices, sensor drivers and the kernel-side media framework.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://gstreamer.freedesktop.org/documentation/">GStreamer documentation ↗</a>
-                <small>GStreamer project · Docs</small>
-                <span class="source-note">Build a capture pipeline and inspect caps, queues and latency.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/SD/CameraDevelopment/CameraSoftwareDevelopmentSolution.html">Jetson camera architecture and API selection ↗</a>
-                <small>NVIDIA · Jetson Linux r36 · Docs</small>
-                <span class="source-note">Compare direct V4L2, Argus and GStreamer paths on an r36 system.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://github.com/opencv/opencv/tree/4.x/doc">OpenCV 4.x documentation source ↗</a>
-                <small>OpenCV project · Docs</small>
-                <span class="source-note">Read the upstream camera calibration, image processing and tracking references.</span>
-              </li>
-              <li data-kind="Course">
-                <a href="https://github.com/OpenCV-University">OpenCV University course materials ↗</a>
-                <small>OpenCV University · Course</small>
-                <span class="source-note">Browse examples, notebooks and course repositories from OpenCV University.</span>
-              </li>
-              <li data-kind="Tutorial">
-                <a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials ↗</a>
-                <small>PyTorch · Tutorial</small>
-                <span class="source-note">Start with tensors, model training and evaluation before exporting to ONNX.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.ultralytics.com/">Ultralytics YOLO documentation ↗</a>
-                <small>Ultralytics · Docs</small>
-                <span class="source-note">Use the detection and export guides. Check model and package licensing for client work.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.nvidia.com/jetson/index.html">Jetson Linux Developer Guide ↗</a>
-                <small>NVIDIA · Docs</small>
-                <span class="source-note">Use the camera development docs that match your board’s software release.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="ros">
-            <summary>05 · ROS 2 engineering</summary>
+          <details data-topic="ros">
+            <summary>ROS 2 &amp; middleware</summary>
             <p>Follow the Jazzy tutorials through a package, launch file and rosbag. Read QoS and callback groups next, then reproduce a delay or message-drop problem.</p>
             <ul class="reading">
               <li data-kind="Tutorial">
@@ -1192,79 +1068,43 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Francisco Martín Rico · Repository</small>
                 <span class="source-note">Run the author’s examples and inspect their package structure.</span>
               </li>
-            </ul>
-          </details>
-          <details data-collection="navigation">
-            <summary>06 · Robotics, localization, SLAM &amp; navigation</summary>
-            <p>Study rigid transforms and state estimation, then map and localize a simulated robot before tuning Nav2. MoveIt is a companion path for arms.</p>
-            <ul class="reading">
-              <li data-kind="Book">
-                <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics textbook and videos ↗</a>
-                <small>Kevin Lynch and Frank Park · Northwestern · Book</small>
-                <span class="source-note">Study rigid motion, kinematics, planning and mobile robot models.</span>
-              </li>
-              <li data-kind="Book">
-                <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics ↗</a>
-                <small>Thrun, Burgard and Fox · MIT Press · Book</small>
-                <span class="source-note">Read the Bayes filter, particle filter, occupancy grid and SLAM chapters. Commercial book.</span>
-              </li>
-              <li data-kind="Course">
-                <a href="https://www.coursera.org/specializations/modernrobotics">Modern Robotics specialization ↗</a>
-                <small>Northwestern University · Coursera · Course</small>
-                <span class="source-note">Follow the lecture and exercise sequence for kinematics, planning and control.</span>
-              </li>
-              <li data-kind="Course">
-                <a href="https://sites.google.com/seas.upenn.edu/cis5800fall2023">Machine Perception (CIS 5800) ↗</a>
-                <small>University of Pennsylvania · Penn Engineering · Course</small>
-                <span class="source-note">Study projective geometry, camera pose and 3D reconstruction.</span>
-              </li>
-              <li data-kind="Course">
-                <a href="https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/">Introduction to Robotics ↗</a>
-                <small>MIT OpenCourseWare · Course</small>
-                <span class="source-note">Use the lecture notes and assignments for manipulation, dynamics and control.</span>
-              </li>
-              <li data-kind="Course">
-                <a href="https://www.edx.org/learn/autonomous-robotics">Autonomous robotics courses ↗</a>
-                <small>edX course catalog · Course</small>
-                <span class="source-note">Browse current courses and review each syllabus and access terms.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.nav2.org/jazzy/">Nav2 documentation for Jazzy ↗</a>
-                <small>Nav2 project · Docs</small>
-                <span class="source-note">Start with the first-time setup guide, then read the costmap and tuning docs.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic documentation ↗</a>
-                <small>Gazebo project · Docs</small>
-                <span class="source-note">Build a world with simulated sensors and bridge it into ROS 2.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://control.ros.org/jazzy/index.html">ROS 2 control documentation ↗</a>
-                <small>ros-controls community · Jazzy · Docs</small>
-                <span class="source-note">Learn the hardware interface, controller manager and differential-drive controller.</span>
+              <li data-kind="Engineering hub">
+                <a href="https://www.openrobotics.org/">Open Robotics ↗</a>
+                <small>Open Robotics · Engineering hub</small>
+                <span class="source-note">Discover ROS, Gazebo and projects from the organization.</span>
               </li>
               <li data-kind="Repository">
-                <a href="https://github.com/SteveMacenski/slam_toolbox">SLAM Toolbox ↗</a>
-                <small>ROS navigation community · Repository</small>
-                <span class="source-note">Build and save a 2D map, then inspect pose graphs and loop closure.</span>
+                <a href="https://github.com/ros2/rclcpp">rclcpp ↗</a>
+                <small>ros2 GitHub organization · Repository</small>
+                <span class="source-note">Trace executors, nodes, callback groups and intra-process communication.</span>
               </li>
               <li data-kind="Repository">
-                <a href="https://github.com/cra-ros-pkg/robot_localization">robot_localization source and setup ↗</a>
-                <small>ROS package maintainers · Repository</small>
-                <span class="source-note">Fuse wheel odometry and IMU with the EKF, then check frames and covariances.</span>
+                <a href="https://github.com/ros2/rmw">rmw ↗</a>
+                <small>ros2 GitHub organization · Repository</small>
+                <span class="source-note">Study the middleware interface and how implementations fit underneath ROS.</span>
               </li>
-              <li data-kind="Tutorial">
-                <a href="https://moveit.picknik.ai/main/doc/tutorials/tutorials.html">MoveIt 2 tutorials ↗</a>
-                <small>MoveIt project · Tutorial</small>
-                <span class="source-note">Practice planning scenes, IK and trajectories on a simulated arm. Select your distro.</span>
+              <li data-kind="Course">
+                <a href="https://rsl.ethz.ch/education-students/lectures/ros.html">Programming for Robotics</a>
+                <small>Robotic Systems Lab · ETH Zürich · Course</small>
+                <span class="source-note">Use the published exercises and check their ROS distribution before reusing them.</span>
+              </li>
+              <li data-kind="Engineering article">
+                <a href="https://foxglove.dev/blog/measuring-and-improving-mcap-performance">Measuring and improving MCAP performance</a>
+                <small>Foxglove · Engineering article</small>
+                <span class="source-note">Study the write benchmarks and use the methodology to compare bag logging on your target.</span>
+              </li>
+              <li data-kind="Engineering hub">
+                <a href="https://discourse.openrobotics.org/">ROS Discourse</a>
+                <small>Open Robotics community · Engineering hub</small>
+                <span class="source-note">Follow release changes and design discussions, and confirm technical details in the versioned documentation.</span>
               </li>
             </ul>
           </details>
-          <details data-collection="production">
-            <summary>07 · Firmware, microcontrollers &amp; production</summary>
-            <p>Get one MCU publishing timestamped measurements. Test watchdog behavior and recovery, then package the host side with pinned versions and automated checks.</p>
+          <details data-topic="production">
+            <summary>Firmware &amp; real-time systems</summary>
+            <p>Build a timestamped MCU sensor node, then measure scheduling jitter and test watchdog and update behavior.</p>
             <ul class="reading">
-              <li data-kind="Docs" data-also-in="china">
+              <li data-kind="Docs" data-regions="china">
                 <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/">ESP-IDF programming guide ↗</a>
                 <small>Espressif · Docs</small>
                 <span class="source-note">Bring up a board and build a timer, UART or I²C example.</span>
@@ -1279,17 +1119,38 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>FreeRTOS project · Docs</small>
                 <span class="source-note">Learn task scheduling, queues, synchronization and timers.</span>
               </li>
-              <li data-kind="Docs">
+              <li data-kind="Docs" data-topics="ros">
                 <a href="https://micro.vulcanexus.org/">micro-ROS ↗</a>
                 <small>micro-ROS project · Docs</small>
                 <span class="source-note">Connect an MCU node to ROS 2 through a compatible transport and agent.</span>
               </li>
+              <li data-kind="Engineering hub" data-topics="hardware-engineering">
+                <a href="https://www.st.com/">STMicroelectronics ↗</a>
+                <small>STMicroelectronics · Engineering hub</small>
+                <span class="source-note">Find MCU datasheets, application notes and firmware examples.</span>
+              </li>
+              <li data-kind="Engineering hub" data-topics="hardware-engineering" data-regions="china">
+                <a href="https://developer.espressif.com/pages/resources/">Espressif developer resources ↗</a>
+                <small>Espressif · Engineering hub</small>
+                <span class="source-note">Find ESP-IDF, training and development tools.</span>
+              </li>
+              <li data-kind="Hardware guide" data-topics="hardware-engineering" data-regions="china">
+                <a href="https://www.espressif.com/en/products/devkits">ESP development kits ↗</a>
+                <small>Espressif · Hardware guide</small>
+                <span class="source-note">Find the board pinout, schematic and supported ESP-IDF target.</span>
+              </li>
+            </ul>
+          </details>
+          <details data-topic="deployment">
+            <summary>Deployment &amp; compatibility</summary>
+            <p>Match the OS, ROS 2 and accelerator stack. Use pinned images, a repeatable build and a test that can run on a clean device.</p>
+            <ul class="reading">
               <li data-kind="Docs">
                 <a href="https://docs.docker.com/">Docker documentation ↗</a>
                 <small>Docker · Docs</small>
                 <span class="source-note">Build a reproducible runtime with a pinned base and minimal device access.</span>
               </li>
-              <li data-kind="Docs">
+              <li data-kind="Docs" data-topics="jetson">
                 <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html">NVIDIA Container Toolkit ↗</a>
                 <small>NVIDIA · Docs</small>
                 <span class="source-note">Configure GPU-enabled containers for the target platform.</span>
@@ -1298,11 +1159,6 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <a href="https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html">AWS IoT Core documentation ↗</a>
                 <small>Amazon Web Services · Docs</small>
                 <span class="source-note">Study device identity, policies and MQTT telemetry.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://google.github.io/googletest/primer.html">GoogleTest primer ↗</a>
-                <small>Google · Docs</small>
-                <span class="source-note">Test parsing, timing logic and state machines independently of hardware.</span>
               </li>
               <li data-kind="Docs">
                 <a href="https://docs.github.com/en/actions">GitHub Actions documentation ↗</a>
@@ -1314,134 +1170,61 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Docker · Docs</small>
                 <span class="source-note">Build and validate ARM64 and x86-64 images, including target-device checks.</span>
               </li>
-            </ul>
-          </details>
-          <details data-collection="vla">
-            <summary>08 · Manipulation &amp; vision-language-action</summary>
-            <p>Start with teleoperation and a small imitation-learning baseline. Compare a VLA using the same episode splits, hardware, latency measurements and task trials.</p>
-            <ul class="reading">
-              <li data-kind="Tutorial">
-                <a href="https://huggingface.co/docs/lerobot/main/so101">SO-101 setup, calibration and teleoperation ↗</a>
-                <small>Hugging Face · LeRobot · Tutorial</small>
-                <span class="source-note">Calibrate a small arm and record consistent demonstrations.</span>
-              </li>
-              <li data-kind="Tutorial">
-                <a href="https://huggingface.co/docs/lerobot/main/act">ACT imitation-learning baseline ↗</a>
-                <small>Hugging Face · LeRobot · Tutorial</small>
-                <span class="source-note">Train an action-chunking baseline for manipulating objects.</span>
-              </li>
-              <li data-kind="Tutorial">
-                <a href="https://huggingface.co/docs/lerobot/main/smolvla">SmolVLA fine-tuning and deployment ↗</a>
-                <small>Hugging Face · LeRobot · Tutorial</small>
-                <span class="source-note">Evaluate instruction-following against ACT and inspect latency and failure modes.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="companies">
-            <summary>Company &amp; engineering libraries</summary>
-            <p>Use vendor hubs to find SDKs, examples, training and support. Check the exact hardware and software versions before reproducing a project.</p>
-            <ul class="reading">
-              <li data-kind="Engineering hub">
-                <a href="https://developer.nvidia.com/">NVIDIA Developer ↗</a>
-                <small>NVIDIA · Engineering hub</small>
-                <span class="source-note">Find CUDA, TensorRT and accelerated computing resources.</span>
-              </li>
-              <li data-kind="Engineering hub">
-                <a href="https://developer.nvidia.com/embedded">NVIDIA embedded systems ↗</a>
-                <small>NVIDIA · Engineering hub</small>
-                <span class="source-note">Find Jetson modules, downloads and board support.</span>
-              </li>
-              <li data-kind="Engineering hub">
-                <a href="https://www.qualcomm.com/developer">Qualcomm Developer ↗</a>
-                <small>Qualcomm · Engineering hub</small>
-                <span class="source-note">Explore edge AI, embedded hardware and SDKs such as the RB5 platform.</span>
-              </li>
-              <li data-kind="Engineering hub">
-                <a href="https://www.st.com/">STMicroelectronics ↗</a>
-                <small>STMicroelectronics · Engineering hub</small>
-                <span class="source-note">Find MCU datasheets, application notes and firmware examples.</span>
-              </li>
-              <li data-kind="Engineering hub" data-also-in="china">
-                <a href="https://developer.espressif.com/pages/resources/">Espressif developer resources ↗</a>
-                <small>Espressif · Engineering hub</small>
-                <span class="source-note">Find ESP-IDF, training and development tools.</span>
-              </li>
-              <li data-kind="Engineering hub">
-                <a href="https://docs.openvino.ai/">Intel OpenVINO ↗</a>
-                <small>Intel · Engineering hub</small>
-                <span class="source-note">Compare deployment and optimization on supported Intel hardware.</span>
-              </li>
               <li data-kind="Engineering hub">
                 <a href="https://docs.aws.amazon.com/iot/">AWS IoT documentation hub ↗</a>
                 <small>Amazon Web Services · Engineering hub</small>
                 <span class="source-note">Compare IoT services for provisioning, messaging and fleet management.</span>
               </li>
-              <li data-kind="Engineering hub">
-                <a href="https://www.openrobotics.org/">Open Robotics ↗</a>
-                <small>Open Robotics · Engineering hub</small>
-                <span class="source-note">Discover ROS, Gazebo and projects from the organization.</span>
-              </li>
             </ul>
           </details>
-          <details data-collection="universities">
-            <summary>University &amp; research libraries</summary>
-            <p>Use course notes for theory. Read research projects when you can reproduce or evaluate the underlying baseline.</p>
+          <details data-topic="camera">
+            <summary>Cameras &amp; computer vision</summary>
+            <p>Capture a known-good stream with V4L2 and GStreamer, calibrate it, then apply a small OpenCV or PyTorch model. Read the Jetson driver guide when moving to CSI bring-up.</p>
             <ul class="reading">
-              <li data-kind="Research collection">
-                <a href="https://ocw.mit.edu/">MIT OpenCourseWare ↗</a>
-                <small>MIT · Research collection</small>
-                <span class="source-note">Find robotics, control and software engineering courses with assignments and notes.</span>
+              <li data-kind="Docs">
+                <a href="https://docs.kernel.org/userspace-api/media/index.html">V4L2 and Media Controller API ↗</a>
+                <small>Linux kernel project · Docs</small>
+                <span class="source-note">Learn capture formats, streaming buffers and media graphs from the userspace interface.</span>
               </li>
-              <li data-kind="Book">
-                <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics textbook and videos ↗</a>
-                <small>Kevin Lynch and Frank Park · Northwestern · Book</small>
-                <span class="source-note">Use the book, videos and software examples together.</span>
+              <li data-kind="Docs">
+                <a href="https://docs.kernel.org/driver-api/media/index.html">Linux media subsystem driver documentation ↗</a>
+                <small>Linux kernel project · Docs</small>
+                <span class="source-note">Study subdevices, sensor drivers and the kernel-side media framework.</span>
               </li>
-              <li data-kind="Research collection">
-                <a href="https://www.grasp.upenn.edu/">GRASP Laboratory ↗</a>
-                <small>University of Pennsylvania · Research collection</small>
-                <span class="source-note">Browse research in robot perception, autonomy, aerial robotics and manipulation.</span>
+              <li data-kind="Docs">
+                <a href="https://gstreamer.freedesktop.org/documentation/">GStreamer documentation ↗</a>
+                <small>GStreamer project · Docs</small>
+                <span class="source-note">Build a capture pipeline and inspect caps, queues and latency.</span>
               </li>
-              <li data-kind="Research collection">
-                <a href="https://online.stanford.edu/">Stanford Online ↗</a>
-                <small>Stanford University · Research collection</small>
-                <span class="source-note">Search the course catalog for AI, robotics and related foundations.</span>
+              <li data-kind="Docs">
+                <a href="https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/SD/CameraDevelopment/CameraSoftwareDevelopmentSolution.html">Jetson camera architecture and API selection ↗</a>
+                <small>NVIDIA · Jetson Linux r36 · Docs</small>
+                <span class="source-note">Compare direct V4L2, Argus and GStreamer paths on an r36 system.</span>
               </li>
-              <li data-kind="Research collection">
-                <a href="https://rsl.ethz.ch/">Robotic Systems Lab ↗</a>
-                <small>ETH Zürich · Research collection</small>
-                <span class="source-note">Study research on legged robots, control and field deployment.</span>
+              <li data-kind="Docs">
+                <a href="https://github.com/opencv/opencv/tree/4.x/doc">OpenCV 4.x documentation source ↗</a>
+                <small>OpenCV project · Docs</small>
+                <span class="source-note">Read the upstream camera calibration, image processing and tracking references.</span>
               </li>
-              <li data-kind="Research collection">
-                <a href="https://www.ri.cmu.edu/">Robotics Institute ↗</a>
-                <small>Carnegie Mellon University · Research collection</small>
-                <span class="source-note">Browse research groups, publications and projects across robotics.</span>
+              <li data-kind="Course">
+                <a href="https://github.com/OpenCV-University">OpenCV University course materials ↗</a>
+                <small>OpenCV University · Course</small>
+                <span class="source-note">Browse examples, notebooks and course repositories from OpenCV University.</span>
               </li>
-            </ul>
-          </details>
-          <details data-collection="repositories">
-            <summary>Open-source repositories</summary>
-            <p>Trace a small feature from the public API through tests and examples. Match the branch to your ROS distro before reusing code.</p>
-            <ul class="reading">
-              <li data-kind="Repository">
-                <a href="https://github.com/ros2/rclcpp">rclcpp ↗</a>
-                <small>ros2 GitHub organization · Repository</small>
-                <span class="source-note">Trace executors, nodes, callback groups and intra-process communication.</span>
+              <li data-kind="Tutorial">
+                <a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials ↗</a>
+                <small>PyTorch · Tutorial</small>
+                <span class="source-note">Start with tensors, model training and evaluation before exporting to ONNX.</span>
               </li>
-              <li data-kind="Repository">
-                <a href="https://github.com/ros2/rmw">rmw ↗</a>
-                <small>ros2 GitHub organization · Repository</small>
-                <span class="source-note">Study the middleware interface and how implementations fit underneath ROS.</span>
+              <li data-kind="Docs">
+                <a href="https://docs.ultralytics.com/">Ultralytics YOLO documentation ↗</a>
+                <small>Ultralytics · Docs</small>
+                <span class="source-note">Use the detection and export guides. Check model and package licensing for client work.</span>
               </li>
-              <li data-kind="Repository">
-                <a href="https://github.com/ros-navigation/navigation2">Navigation2 ↗</a>
-                <small>Navigation2 maintainers · Repository</small>
-                <span class="source-note">Trace a goal through behavior trees, planning and control.</span>
-              </li>
-              <li data-kind="Repository">
-                <a href="https://github.com/ros-controls/ros2_control">ros2_control ↗</a>
-                <small>ros-controls maintainers · Repository</small>
-                <span class="source-note">Inspect controller manager, component APIs and hardware interfaces.</span>
+              <li data-kind="Course" data-topics="navigation">
+                <a href="https://sites.google.com/seas.upenn.edu/cis5800fall2023">Machine Perception (CIS 5800) ↗</a>
+                <small>University of Pennsylvania · Penn Engineering · Course</small>
+                <span class="source-note">Study projective geometry, camera pose and 3D reconstruction.</span>
               </li>
               <li data-kind="Repository">
                 <a href="https://github.com/ros-perception/image_pipeline">image_pipeline ↗</a>
@@ -1453,284 +1236,260 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>ros-perception maintainers · Repository</small>
                 <span class="source-note">Read cv_bridge conversions and the associated tests.</span>
               </li>
-              <li data-kind="Repository">
-                <a href="https://github.com/SteveMacenski/slam_toolbox">SLAM Toolbox ↗</a>
-                <small>ROS navigation community · Repository</small>
-                <span class="source-note">Trace scan input, pose-graph optimization and map serialization.</span>
+              <li data-kind="Tutorial" data-topics="jetson" data-cases="jetsonhacks">
+                <a href="https://jetsonhacks.com/2022/02/02/in-practice-usb-cameras-on-jetson/">USB cameras on Jetson ↗</a>
+                <small>JetsonHacks · Tutorial</small>
+                <span class="source-note">Learn UVC, V4L2 controls, and formats through a practical walkthrough. Check the publication date and your software stack.</span>
+              </li>
+              <li data-kind="Repository" data-topics="jetson" data-cases="jetsonhacks">
+                <a href="https://github.com/jetsonhacks/camera-caps">camera-caps V4L2 utility ↗</a>
+                <small>JetsonHacks · Repository</small>
+                <span class="source-note">Inspect published V4L2 camera capabilities before choosing a capture mode.</span>
+              </li>
+              <li data-kind="Tutorial" data-topics="jetson" data-cases="jetsonhacks">
+                <a href="https://jetsonhacks.com/2024/08/02/theia-cam-mipi-csi-camera/">THEIA-CAM MIPI/CSI bring-up ↗</a>
+                <small>JetsonHacks · Tutorial</small>
+                <span class="source-note">Read a specific Orin camera integration example and verify the vendor BSP for your board.</span>
+              </li>
+              <li data-kind="Course" data-topics="navigation">
+                <a href="https://www.ipb.uni-bonn.de/photogrammetry-i-ii/index.html">Photogrammetry I &amp; II</a>
+                <small>StachnissLab · University of Bonn · Course</small>
+                <span class="source-note">Study camera geometry, image correspondences, estimation and bundle adjustment.</span>
+              </li>
+              <li data-kind="Course" data-topics="industry" data-regions="singapore">
+                <a href="https://www.tp.edu.sg/schools-and-courses/adult-learners/all-courses/short-courses/vision-assisted-robotics.html">Vision-Assisted Robotics</a>
+                <small>Temasek Polytechnic · Singapore · Course</small>
+                <span class="source-note">Review the course outline for integrating machine vision into an industrial robot cell.</span>
+              </li>
+            </ul>
+          </details>
+          <details data-topic="jetson">
+            <summary>Jetson &amp; GPU acceleration</summary>
+            <p>Pick your JetPack version first. Learn to profile a small CUDA workload, then build a TensorRT engine and time the complete ROS perception pipeline.</p>
+            <ul class="reading">
+              <li data-kind="Tutorial">
+                <a href="https://developer.nvidia.com/embedded/learn/tutorials">Jetson learning tutorials ↗</a>
+                <small>NVIDIA Developer · Tutorial</small>
+                <span class="source-note">Use a board-compatible setup guide, then try an embedded AI workload.</span>
+              </li>
+              <li data-kind="Docs" data-topics="camera" data-cases="jetsonhacks">
+                <a href="https://docs.nvidia.com/jetson/index.html">Jetson Linux Developer Guide ↗</a>
+                <small>NVIDIA · Docs</small>
+                <span class="source-note">Choose the release that matches your JetPack and carrier.</span>
+              </li>
+              <li data-kind="Docs">
+                <a href="https://developer.nvidia.com/embedded/jetpack">JetPack SDK ↗</a>
+                <small>NVIDIA Developer · Docs</small>
+                <span class="source-note">Identify the Jetson Linux release and bundled CUDA and TensorRT versions.</span>
+              </li>
+              <li data-kind="Docs">
+                <a href="https://docs.nvidia.com/cuda/">CUDA documentation ↗</a>
+                <small>NVIDIA · Docs</small>
+                <span class="source-note">Start with the Programming Guide and use the version matching your toolkit.</span>
+              </li>
+              <li data-kind="Course">
+                <a href="https://www.nvidia.com/en-us/training/self-paced-courses/">CUDA education and training ↗</a>
+                <small>NVIDIA Developer · Course</small>
+                <span class="source-note">Choose a self-paced or instructor-led exercise in GPU programming.</span>
+              </li>
+              <li data-kind="Tutorial">
+                <a href="https://developer.nvidia.com/tensorrt-getting-started">TensorRT developer resources ↗</a>
+                <small>NVIDIA Developer · Tutorial</small>
+                <span class="source-note">Set up the SDK and run a sample before exporting your own model.</span>
+              </li>
+              <li data-kind="Docs">
+                <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/">TensorRT documentation ↗</a>
+                <small>NVIDIA · Docs</small>
+                <span class="source-note">Find compatibility, quantization and deployment instructions for your installed version.</span>
+              </li>
+              <li data-kind="Docs">
+                <a href="https://developer.nvidia.com/nsight-systems">Nsight Systems ↗</a>
+                <small>NVIDIA Developer · Docs</small>
+                <span class="source-note">Use a timeline to see copies, CUDA kernels and CPU stalls together.</span>
+              </li>
+              <li data-kind="Docs">
+                <a href="https://developer.nvidia.com/nsight-compute">Nsight Compute ↗</a>
+                <small>NVIDIA Developer · Docs</small>
+                <span class="source-note">Inspect a CUDA kernel after the system trace identifies a bottleneck.</span>
+              </li>
+              <li data-kind="Book">
+                <a href="https://www.informit.com/store/cuda-by-example-an-introduction-to-general-purpose-9780131387683">CUDA by Example ↗</a>
+                <small>Jason Sanders and Edward Kandrot · Addison-Wesley · Book</small>
+                <span class="source-note">Learn core parallel programming patterns. Use current CUDA samples for build instructions. Commercial book.</span>
+              </li>
+              <li data-kind="Book">
+                <a href="https://bcs.wiley.com/he-bcs/Books?action=contents&amp;bcsId=9406&amp;itemId=1118739329">Professional CUDA C Programming ↗</a>
+                <small>Cheng, Grossman and McKercher · Wiley · Book</small>
+                <span class="source-note">Read the chapters on memory, streams and performance, then validate on current hardware. Commercial book.</span>
+              </li>
+              <li data-kind="Engineering hub">
+                <a href="https://developer.nvidia.com/">NVIDIA Developer ↗</a>
+                <small>NVIDIA · Engineering hub</small>
+                <span class="source-note">Find CUDA, TensorRT and accelerated computing resources.</span>
+              </li>
+              <li data-kind="Engineering hub" data-topics="deployment">
+                <a href="https://developer.nvidia.com/embedded">NVIDIA embedded systems ↗</a>
+                <small>NVIDIA · Engineering hub</small>
+                <span class="source-note">Find Jetson modules, downloads and board support.</span>
+              </li>
+              <li data-kind="Engineering hub">
+                <a href="https://www.qualcomm.com/developer">Qualcomm Developer ↗</a>
+                <small>Qualcomm · Engineering hub</small>
+                <span class="source-note">Explore edge AI, embedded hardware and SDKs such as the RB5 platform.</span>
+              </li>
+              <li data-kind="Engineering hub" data-topics="camera">
+                <a href="https://docs.openvino.ai/">Intel OpenVINO ↗</a>
+                <small>Intel · Engineering hub</small>
+                <span class="source-note">Compare deployment and optimization on supported Intel hardware.</span>
               </li>
               <li data-kind="Repository">
                 <a href="https://github.com/NVIDIA-AI-IOT">NVIDIA AI-IOT ↗</a>
                 <small>NVIDIA AI-IOT GitHub organization · Repository</small>
                 <span class="source-note">Browse Jetson examples and read their hardware and JetPack requirements.</span>
               </li>
-            </ul>
-          </details>
-          <details data-collection="hardware">
-            <summary>Hardware bring-up</summary>
-            <p>Start with officially supported sensors and a known-good baseline. Check signal interfaces, power, drivers and OS version before choosing a device.</p>
-            <ul class="reading">
-              <li data-kind="Hardware guide">
+              <li data-kind="Hardware guide" data-topics="deployment hardware-engineering">
                 <a href="https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit">Jetson Orin Nano developer kit getting started ↗</a>
                 <small>NVIDIA · Hardware guide</small>
                 <span class="source-note">Use the board-specific flash and initial setup instructions.</span>
               </li>
-              <li data-kind="Hardware guide" data-also-in="china">
-                <a href="https://www.espressif.com/en/products/devkits">ESP development kits ↗</a>
-                <small>Espressif · Hardware guide</small>
-                <span class="source-note">Find the board pinout, schematic and supported ESP-IDF target.</span>
-              </li>
-              <li data-kind="Hardware guide" data-also-in="china">
-                <a href="https://www.slamtec.com/en/Lidar">RPLIDAR product and support resources ↗</a>
-                <small>SLAMTEC · Hardware guide</small>
-                <span class="source-note">Check the model, range, interface and data rate against your setup.</span>
-              </li>
-              <li data-kind="Hardware guide">
-                <a href="https://www.analog.com/en/product-category/inertial-measurement-units.html">Inertial measurement units ↗</a>
-                <small>Analog Devices · Hardware guide</small>
-                <span class="source-note">Read datasheet specs for noise, bias, bandwidth and interface before configuring fusion.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="openpilot">
-            <summary>openpilot</summary>
-            <p>Start with the replay guide, then read the logs documentation and inspect the same workflow in the repository. This is a case study in automotive driver assistance and reproducible debugging.</p>
-            <ul class="reading">
-              <li data-kind="Docs">
-                <a href="https://docs.comma.ai/">openpilot documentation ↗</a>
-                <small>comma.ai · Docs</small>
-                <span class="source-note">Read the project scope and the functions the driver-assistance system performs.</span>
-              </li>
-              <li data-kind="Repository">
-                <a href="https://github.com/commaai/openpilot">openpilot source code ↗</a>
-                <small>comma.ai · Repository</small>
-                <span class="source-note">Start with the README and developer tools to orient yourself in the repository.</span>
-              </li>
-              <li data-kind="Tutorial">
-                <a href="https://docs.comma.ai/how-to/replay-a-drive/">Replay a drive ↗</a>
-                <small>comma.ai · Tutorial</small>
-                <span class="source-note">Use the documented demo replay to inspect a recorded drive on a PC.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.comma.ai/concepts/logs/">Log and video formats ↗</a>
-                <small>comma.ai · Docs</small>
-                <span class="source-note">Learn how recordings, video streams, and log readers are organized.</span>
-              </li>
-              <li data-kind="Repository">
-                <a href="https://github.com/commaai/openpilot/blob/master/openpilot/tools/sim/README.md">Simulation tools ↗</a>
-                <small>comma.ai · Repository</small>
-                <span class="source-note">Read the supported simulator setup and separate simulated inputs from recorded inputs.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="jetsonhacks">
-            <summary>JetsonHacks</summary>
-            <p>Use JetsonHacks for practical examples. Check NVIDIA’s Jetson Linux guide for the camera API and procedure for your particular JetPack and carrier board.</p>
-            <ul class="reading">
-              <li data-kind="Engineering hub" data-also-in="jetson">
+              <li data-kind="Engineering hub" data-cases="jetsonhacks">
                 <a href="https://jetsonhacks.com/">JetsonHacks tutorial site ↗</a>
                 <small>JetsonHacks · Engineering hub</small>
                 <span class="source-note">Browse independent Jetson board setup and peripheral projects.</span>
               </li>
-              <li data-kind="Tutorial" data-also-in="camera">
-                <a href="https://jetsonhacks.com/2022/02/02/in-practice-usb-cameras-on-jetson/">USB cameras on Jetson ↗</a>
-                <small>JetsonHacks · Tutorial</small>
-                <span class="source-note">Learn UVC, V4L2 controls, and formats through a practical walkthrough. Check the publication date and your software stack.</span>
-              </li>
-              <li data-kind="Repository" data-also-in="camera">
-                <a href="https://github.com/jetsonhacks/camera-caps">camera-caps V4L2 utility ↗</a>
-                <small>JetsonHacks · Repository</small>
-                <span class="source-note">Inspect published V4L2 camera capabilities before choosing a capture mode.</span>
-              </li>
-              <li data-kind="Tutorial" data-also-in="camera">
-                <a href="https://jetsonhacks.com/2024/08/02/theia-cam-mipi-csi-camera/">THEIA-CAM MIPI/CSI bring-up ↗</a>
-                <small>JetsonHacks · Tutorial</small>
-                <span class="source-note">Read a specific Orin camera integration example and verify the vendor BSP for your board.</span>
-              </li>
-              <li data-kind="Docs">
-                <a href="https://docs.nvidia.com/jetson/index.html">Jetson Linux Developer Guide ↗</a>
-                <small>NVIDIA · Docs</small>
-                <span class="source-note">Check the supported camera setup and API for the Jetson Linux release on your device.</span>
+              <li data-kind="Engineering hub">
+                <a href="https://www.jetson-ai-lab.com/projects/">Jetson AI Lab project catalog</a>
+                <small>NVIDIA Jetson AI Lab · Engineering hub</small>
+                <span class="source-note">Find a project compatible with your board and compare its model and runtime requirements.</span>
               </li>
             </ul>
           </details>
-          <details data-collection="gemini">
-            <summary>Gemini Robotics</summary>
-            <p>Start with the ER 2 API guide for spatial reasoning and progress checks. Read the Gemini Robotics 2.5 announcement separately to understand the action model and its partner rollout.</p>
+          <details data-topic="hardware-engineering">
+            <summary>Hardware, sensors &amp; actuators</summary>
+            <p>Trace power, sensing and communications between the host and a motor or sensor. Pick a documented reference design and compare its interfaces before choosing hardware.</p>
             <ul class="reading">
-              <li data-kind="Docs" data-also-in="vla">
-                <a href="https://deepmind.google/models/gemini-robotics/">Gemini Robotics model family ↗</a>
-                <small>Google DeepMind · Docs</small>
-                <span class="source-note">See the model lineup and the roles of the action and embodied reasoning models.</span>
+              <li data-kind="Hardware guide" data-topics="navigation" data-regions="china">
+                <a href="https://www.slamtec.com/en/Lidar">RPLIDAR product and support resources ↗</a>
+                <small>SLAMTEC · Hardware guide</small>
+                <span class="source-note">Check the model, range, interface and data rate against your setup.</span>
               </li>
-              <li data-kind="Docs" data-also-in="vla">
-                <a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/">Gemini Robotics 2.5 research announcement ↗</a>
-                <small>Google DeepMind · Docs</small>
-                <span class="source-note">Read about dexterity, evaluation, and the partner rollout of the action model.</span>
+              <li data-kind="Hardware guide" data-topics="navigation">
+                <a href="https://www.analog.com/en/product-category/inertial-measurement-units.html">Inertial measurement units ↗</a>
+                <small>Analog Devices · Hardware guide</small>
+                <span class="source-note">Read datasheet specs for noise, bias, bandwidth and interface before configuring fusion.</span>
               </li>
-              <li data-kind="Tutorial" data-also-in="vla">
-                <a href="https://ai.google.dev/gemini-api/docs/robotics-overview">Gemini Robotics ER 2 API quickstart ↗</a>
-                <small>Google AI for Developers · Tutorial</small>
-                <span class="source-note">Try the preview endpoint on image pointing, object localization, and task progress.</span>
+              <li data-kind="Docs" data-topics="production">
+                <a href="https://docs.zephyrproject.org/latest/">Zephyr RTOS documentation</a>
+                <small>Zephyr Project · Docs</small>
+                <span class="source-note">Study device descriptions, drivers and scheduling for a microcontroller sensor node.</span>
               </li>
-              <li data-kind="Docs" data-also-in="vla">
-                <a href="https://deepmind.google/models/model-cards/gemini-robotics-er-2/">Gemini Robotics ER 2 model card ↗</a>
-                <small>Google DeepMind · Docs</small>
-                <span class="source-note">Check evaluations, intended uses, and limitations before designing your own benchmark.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="datasets">
-            <summary>Robot learning datasets &amp; benchmarks</summary>
-            <p>Compare the robot embodiment, camera and state observations, action units, license and evaluation split before choosing data for a policy.</p>
-            <ul class="reading">
-              <li data-kind="Docs" data-also-in="vla">
-                <a href="https://huggingface.co/docs/lerobot/main/lerobot-dataset-v3">LeRobotDataset v3</a>
-                <small>Hugging Face · LeRobot · Docs</small>
-                <span class="source-note">Inspect the episode format before downloading or converting a dataset.</span>
-              </li>
-              <li data-kind="Dataset" data-also-in="vla">
-                <a href="https://robotics-transformer-x.github.io/">Open X-Embodiment</a>
-                <small>Open X-Embodiment collaboration · project authors · Dataset</small>
-                <span class="source-note">Compare demonstrations from multiple robot embodiments and inspect each constituent dataset’s action space.</span>
-              </li>
-              <li data-kind="Dataset" data-also-in="vla">
-                <a href="https://rail-berkeley.github.io/bridgedata/">BridgeData V2</a>
-                <small>Berkeley Robot Learning Lab · Dataset</small>
-                <span class="source-note">Explore real tabletop demonstrations and their robot and camera setup.</span>
-              </li>
-              <li data-kind="Dataset" data-also-in="vla">
-                <a href="https://droid-dataset.github.io/">DROID robot demonstrations</a>
-                <small>DROID research collaborators · Dataset</small>
-                <span class="source-note">Compare a real-world manipulation corpus with the tasks and hardware in your own project.</span>
-              </li>
-              <li data-kind="Dataset" data-also-in="china vla">
-                <a href="https://rh20t.github.io/">RH20T</a>
-                <small>Shanghai Jiao Tong University and collaborators · China · Dataset</small>
-                <span class="source-note">Inspect RGB-D, force, audio and action modalities before deciding what your model can use.</span>
-              </li>
-              <li data-kind="Dataset" data-also-in="china vla">
-                <a href="https://x-humanoid-robomind.github.io/">RoboMIND</a>
-                <small>Beijing Humanoid Robot Innovation Center and collaborators · China · Dataset</small>
-                <span class="source-note">Study multi-embodiment collection, task annotations, and the available success and failure demonstrations.</span>
-              </li>
-              <li data-kind="Dataset" data-also-in="china vla">
-                <a href="https://github.com/OpenDriveLab/AgiBot-World">AgiBot World</a>
-                <small>AgiBot and OpenDriveLab · China · Dataset</small>
-                <span class="source-note">Inspect the project’s demonstrations, formats, and evaluation materials.</span>
-              </li>
-              <li data-kind="Dataset" data-also-in="vla">
-                <a href="https://github.com/rai-opensource/hold">HOLD loco-manipulation dataset</a>
-                <small>RAI Institute and Boston Dynamics · Dataset</small>
-                <span class="source-note">Separate motion-capture data from trajectories retargeted to a robot when choosing a training representation.</span>
-              </li>
-              <li data-kind="Repository" data-also-in="vla simulation">
-                <a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO manipulation benchmark</a>
-                <small>LIBERO research team · Repository</small>
-                <span class="source-note">Compare simulation results using the same task suite, starting conditions, and evaluation protocol.</span>
-              </li>
-              <li data-kind="Repository" data-also-in="china vla">
-                <a href="https://github.com/2toINF/X-VLA">X-VLA source and checkpoints</a>
-                <small>Tsinghua AIR, Shanghai AI Lab and collaborators · China · Repository</small>
-                <span class="source-note">Compare soft prompts and embodiment-specific action interfaces with other VLA implementations.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="simulation">
-            <summary>Simulation &amp; sim-to-real</summary>
-            <p>Start with Gazebo for ROS 2 integration, MuJoCo for contact and control, or Isaac Sim and Isaac Lab for synthetic sensing and robot learning. Choose based on the test you need to run.</p>
-            <ul class="reading">
-              <li data-kind="Docs" data-also-in="navigation">
-                <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic documentation</a>
-                <small>Gazebo project · Docs</small>
-                <span class="source-note">Start with sensors, robot description and ROS integration for a navigation lab.</span>
-              </li>
-              <li data-kind="Tutorial" data-also-in="navigation">
-                <a href="https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_simulator.html">TurtleBot 4 simulation</a>
-                <small>Clearpath Robotics · Canada · Tutorial</small>
-                <span class="source-note">Use a reference ROS 2 mobile robot for mapping and navigation practice. Check the user manual’s release selector.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="camera">
-                <a href="https://docs.isaacsim.omniverse.nvidia.com/latest/overview/overview.html">Isaac Sim overview</a>
-                <small>NVIDIA · Docs</small>
-                <span class="source-note">Study sensor simulation, robot assets and synthetic data generation before configuring a GPU workstation.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="vla">
-                <a href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab learning and simulation</a>
-                <small>NVIDIA · Docs</small>
-                <span class="source-note">Use task environments for learning policies and study how observations, rewards and evaluation are defined.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="control">
-                <a href="https://mujoco.readthedocs.io/en/stable/overview.html">MuJoCo documentation</a>
-                <small>Google DeepMind and MuJoCo contributors · Docs</small>
-                <span class="source-note">Start with rigid bodies, joints, actuators and contacts for models of arms or legged robots.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="control">
-                <a href="https://mujoco.readthedocs.io/en/stable/mjx.html">MuJoCo MJX</a>
-                <small>Google DeepMind and MuJoCo contributors · Docs</small>
-                <span class="source-note">Compare the features and limitations of batched accelerator-backed physics.</span>
+              <li data-kind="Docs" data-topics="production control">
+                <a href="https://docs.simplefoc.com/">SimpleFOC documentation</a>
+                <small>SimpleFOC project · Docs</small>
+                <span class="source-note">Learn how current sensing, rotor position and field-oriented control fit into a small motor-control stack.</span>
               </li>
               <li data-kind="Repository">
-                <a href="https://github.com/newton-physics/newton">Newton physics engine</a>
-                <small>Newton Physics contributors · Repository</small>
-                <span class="source-note">Explore the GPU physics API and check solver and feature support for your task.</span>
+                <a href="https://github.com/nasa-jpl/open-source-rover">JPL Open Source Rover</a>
+                <small>NASA Jet Propulsion Laboratory · Repository</small>
+                <span class="source-note">Study the mechanical, electrical and software interfaces in a documented rocker-bogie platform.</span>
               </li>
-              <li data-kind="Repository" data-also-in="control">
-                <a href="https://github.com/bulletphysics/bullet3/tree/master/examples/pybullet">PyBullet quickstart and examples</a>
-                <small>Bullet project maintainers · Repository</small>
-                <span class="source-note">Try contact dynamics and lightweight Python experiments using the upstream examples.</span>
+              <li data-kind="Repository" data-regions="china">
+                <a href="https://github.com/unitreerobotics/unitree_sdk2">Unitree SDK 2</a>
+                <small>Unitree Robotics · China · Repository</small>
+                <span class="source-note">Review the official SDK, supported devices and links to model-specific documentation.</span>
               </li>
-              <li data-kind="Repository" data-also-in="datasets">
-                <a href="https://github.com/NVlabs/humanoidmimicgen">HumanoidMimicGen environments</a>
-                <small>NVIDIA Research · Repository</small>
-                <span class="source-note">Inspect whole-body simulation environments and their demonstration generation workflow.</span>
+              <li data-kind="Docs" data-regions="china">
+                <a href="https://developer.deeprobotics.cn/docs/lite3/sdk/">DEEP Robotics Lite3 SDK</a>
+                <small>DEEP Robotics · China · Docs</small>
+                <span class="source-note">Read the developer interface and message definitions for a documented quadruped.</span>
               </li>
-              <li data-kind="Docs" data-also-in="industry">
-                <a href="https://carla.readthedocs.io/en/latest/">CARLA documentation</a>
-                <small>CARLA project · Docs</small>
-                <span class="source-note">Use a simulator for automotive camera and LiDAR experiments and repeatable driving scenarios.</span>
+              <li data-kind="Hardware guide" data-regions="china">
+                <a href="https://developer.d-robotics.cc/rdk_doc_center/en">D-Robotics RDK resource center</a>
+                <small>D-Robotics · China · Hardware guide</small>
+                <span class="source-note">Check edge-board setup, models and device interfaces for the RDK family.</span>
               </li>
-              <li data-kind="Docs" data-also-in="control">
-                <a href="https://f1tenth-gym.readthedocs.io/en/stable/">F1TENTH Gym</a>
-                <small>F1TENTH project · Docs</small>
-                <span class="source-note">Practice vehicle-model and controller evaluation in simulated small-scale racing.</span>
+              <li data-kind="Hardware guide" data-topics="jetson" data-regions="china">
+                <a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/">Seeed Studio Jetson wiki</a>
+                <small>Seeed Studio · China · Hardware guide</small>
+                <span class="source-note">Check carrier-specific Jetson setup and peripheral notes against the board model and JetPack version.</span>
               </li>
-              <li data-kind="Repository" data-also-in="china vla">
-                <a href="https://github.com/AgibotTech/genie_sim">AgiBot Genie Sim</a>
-                <small>AgiBot · China · Repository</small>
-                <span class="source-note">Inspect the simulation platform, task configuration and data collection pipeline.</span>
+              <li data-kind="Hardware guide" data-regions="china">
+                <a href="https://wiki.dfrobot.com/">DFRobot documentation</a>
+                <small>DFRobot · China · Hardware guide</small>
+                <span class="source-note">Find sensor datasheets, pinouts and sample code for inexpensive bench experiments.</span>
+              </li>
+              <li data-kind="Docs" data-topics="industry" data-regions="china">
+                <a href="https://developer.dji.com/">DJI developer portal</a>
+                <small>DJI · China · Docs</small>
+                <span class="source-note">Review SDK scope and supported platforms for aerial imaging and field robotics integration.</span>
+              </li>
+              <li data-kind="Repository" data-regions="china">
+                <a href="https://github.com/loongOpen/OpenLoong-Hardware">OpenLoong hardware</a>
+                <small>OpenLoong project · China · Repository</small>
+                <span class="source-note">Inspect published humanoid design files and identify the mechanical and electrical interfaces.</span>
               </li>
             </ul>
           </details>
-          <details data-collection="control">
-            <summary>Dynamics, control &amp; estimation</summary>
-            <p>Model a simple robot first. Work through frames, Jacobians and dynamics, then tune and evaluate one controller or state estimator in simulation.</p>
+          <details data-topic="control">
+            <summary>Kinematics, dynamics &amp; control</summary>
+            <p>Model a simple robot. Work through frames, Jacobians and dynamics, then compare one controller against a repeatable simulation.</p>
             <ul class="reading">
-              <li data-kind="Course" data-also-in="universities">
+              <li data-kind="Book" data-topics="arms">
+                <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics textbook and videos ↗</a>
+                <small>Kevin Lynch and Frank Park · Northwestern · Book</small>
+                <span class="source-note">Study rigid motion, kinematics, planning and mobile robot models.</span>
+              </li>
+              <li data-kind="Course" data-topics="arms">
+                <a href="https://www.coursera.org/specializations/modernrobotics">Modern Robotics specialization ↗</a>
+                <small>Northwestern University · Coursera · Course</small>
+                <span class="source-note">Follow the lecture and exercise sequence for kinematics, planning and control.</span>
+              </li>
+              <li data-kind="Course" data-topics="arms">
+                <a href="https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/">Introduction to Robotics ↗</a>
+                <small>MIT OpenCourseWare · Course</small>
+                <span class="source-note">Use the lecture notes and assignments for manipulation, dynamics and control.</span>
+              </li>
+              <li data-kind="Docs" data-topics="ros">
+                <a href="https://control.ros.org/jazzy/index.html">ROS 2 control documentation ↗</a>
+                <small>ros-controls community · Jazzy · Docs</small>
+                <span class="source-note">Learn the hardware interface, controller manager and differential-drive controller.</span>
+              </li>
+              <li data-kind="Research collection">
+                <a href="https://ocw.mit.edu/">MIT OpenCourseWare ↗</a>
+                <small>MIT · Research collection</small>
+                <span class="source-note">Find robotics, control and software engineering courses with assignments and notes.</span>
+              </li>
+              <li data-kind="Research collection">
+                <a href="https://online.stanford.edu/">Stanford Online ↗</a>
+                <small>Stanford University · Research collection</small>
+                <span class="source-note">Search the course catalog for AI, robotics and related foundations.</span>
+              </li>
+              <li data-kind="Research collection">
+                <a href="https://rsl.ethz.ch/">Robotic Systems Lab ↗</a>
+                <small>ETH Zürich · Research collection</small>
+                <span class="source-note">Study research on legged robots, control and field deployment.</span>
+              </li>
+              <li data-kind="Repository" data-topics="ros">
+                <a href="https://github.com/ros-controls/ros2_control">ros2_control ↗</a>
+                <small>ros-controls maintainers · Repository</small>
+                <span class="source-note">Inspect controller manager, component APIs and hardware interfaces.</span>
+              </li>
+              <li data-kind="Course">
                 <a href="https://see.stanford.edu/Course/CS223A">Introduction to Robotics (CS223A)</a>
                 <small>Oussama Khatib · Stanford University · Course</small>
                 <span class="source-note">Use the lectures and course handouts for kinematics, dynamics and force control.</span>
               </li>
-              <li data-kind="Book" data-also-in="universities">
+              <li data-kind="Book">
                 <a href="https://underactuated.mit.edu/">Underactuated Robotics</a>
                 <small>Russ Tedrake · MIT · Book</small>
                 <span class="source-note">Work through optimization-based control, stability and nonlinear robotic systems.</span>
               </li>
-              <li data-kind="Course" data-also-in="universities">
+              <li data-kind="Course">
                 <a href="https://rsl.ethz.ch/education-students/lectures/robotdynamics.html">Robot Dynamics</a>
                 <small>Robotic Systems Lab · ETH Zürich · Course</small>
                 <span class="source-note">Use the notes to develop kinematics and dynamics models for articulated robots.</span>
               </li>
-              <li data-kind="Course" data-also-in="universities ros">
-                <a href="https://rsl.ethz.ch/education-students/lectures/ros.html">Programming for Robotics</a>
-                <small>Robotic Systems Lab · ETH Zürich · Course</small>
-                <span class="source-note">Use the published exercises and check their ROS distribution before reusing them.</span>
-              </li>
-              <li data-kind="Course" data-also-in="universities navigation">
-                <a href="https://www.ipb.uni-bonn.de/photogrammetry-i-ii/index.html">Photogrammetry I &amp; II</a>
-                <small>StachnissLab · University of Bonn · Course</small>
-                <span class="source-note">Study camera geometry, image correspondences, estimation and bundle adjustment.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="simulation">
+              <li data-kind="Docs" data-topics="simulation">
                 <a href="https://drake.mit.edu/">Drake</a>
                 <small>Drake project · Docs</small>
                 <span class="source-note">Use the model-based robotics tools for dynamics, simulation and trajectory optimization.</span>
@@ -1740,83 +1499,190 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Inria and Stack of Tasks contributors · Repository</small>
                 <span class="source-note">Compare rigid-body kinematics, Jacobians and dynamics calculations with your robot model.</span>
               </li>
-              <li data-kind="Docs" data-also-in="navigation">
+              <li data-kind="Research collection" data-topics="industry" data-regions="singapore">
+                <a href="https://www.ntu.edu.sg/rrc/home">NTU Robotics Research Centre</a>
+                <small>Nanyang Technological University · Singapore · Research collection</small>
+                <span class="source-note">Browse research groups working on robotics and related systems.</span>
+              </li>
+              <li data-kind="Research collection" data-topics="industry" data-regions="singapore">
+                <a href="https://www.ntu.edu.sg/cartin/about-us">Centre for Advanced Robotics Technology Innovation</a>
+                <small>NTU Singapore · Research collection</small>
+                <span class="source-note">Study the research programme’s scope and find projects in advanced robotics.</span>
+              </li>
+            </ul>
+          </details>
+          <details data-topic="simulation">
+            <summary>Simulation &amp; sim-to-real</summary>
+            <p>Start with Gazebo for ROS 2 integration, MuJoCo for contact and control, or Isaac Sim and Isaac Lab for synthetic sensing and robot learning. Choose based on the test you need to run.</p>
+            <ul class="reading">
+              <li data-kind="Tutorial" data-topics="navigation">
+                <a href="https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_simulator.html">TurtleBot 4 simulation</a>
+                <small>Clearpath Robotics · Canada · Tutorial</small>
+                <span class="source-note">Use a reference ROS 2 mobile robot for mapping and navigation practice. Check the user manual’s release selector.</span>
+              </li>
+              <li data-kind="Docs" data-topics="camera">
+                <a href="https://docs.isaacsim.omniverse.nvidia.com/latest/overview/overview.html">Isaac Sim overview</a>
+                <small>NVIDIA · Docs</small>
+                <span class="source-note">Study sensor simulation, robot assets and synthetic data generation before configuring a GPU workstation.</span>
+              </li>
+              <li data-kind="Docs" data-topics="vla">
+                <a href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab learning and simulation</a>
+                <small>NVIDIA · Docs</small>
+                <span class="source-note">Use task environments for learning policies and study how observations, rewards and evaluation are defined.</span>
+              </li>
+              <li data-kind="Docs" data-topics="control">
+                <a href="https://mujoco.readthedocs.io/en/stable/overview.html">MuJoCo documentation</a>
+                <small>Google DeepMind and MuJoCo contributors · Docs</small>
+                <span class="source-note">Start with rigid bodies, joints, actuators and contacts for models of arms or legged robots.</span>
+              </li>
+              <li data-kind="Docs" data-topics="control">
+                <a href="https://mujoco.readthedocs.io/en/stable/mjx.html">MuJoCo MJX</a>
+                <small>Google DeepMind and MuJoCo contributors · Docs</small>
+                <span class="source-note">Compare the features and limitations of batched accelerator-backed physics.</span>
+              </li>
+              <li data-kind="Repository">
+                <a href="https://github.com/newton-physics/newton">Newton physics engine</a>
+                <small>Newton Physics contributors · Repository</small>
+                <span class="source-note">Explore the GPU physics API and check solver and feature support for your task.</span>
+              </li>
+              <li data-kind="Repository" data-topics="control">
+                <a href="https://github.com/bulletphysics/bullet3/tree/master/examples/pybullet">PyBullet quickstart and examples</a>
+                <small>Bullet project maintainers · Repository</small>
+                <span class="source-note">Try contact dynamics and lightweight Python experiments using the upstream examples.</span>
+              </li>
+              <li data-kind="Repository" data-topics="datasets">
+                <a href="https://github.com/NVlabs/humanoidmimicgen">HumanoidMimicGen environments</a>
+                <small>NVIDIA Research · Repository</small>
+                <span class="source-note">Inspect whole-body simulation environments and their demonstration generation workflow.</span>
+              </li>
+              <li data-kind="Repository" data-topics="vla" data-regions="china">
+                <a href="https://github.com/AgibotTech/genie_sim">AgiBot Genie Sim</a>
+                <small>AgiBot · China · Repository</small>
+                <span class="source-note">Inspect the simulation platform, task configuration and data collection pipeline.</span>
+              </li>
+              <li data-kind="Engineering article">
+                <a href="https://developer.nvidia.com/blog/train-a-quadruped-locomotion-policy-and-simulate-cloth-manipulation-with-nvidia-isaac-lab-and-newton">Newton and Isaac Lab workflow</a>
+                <small>NVIDIA Technical Blog · Engineering article</small>
+                <span class="source-note">Follow a practical physics and robot learning workflow and record the versions it uses.</span>
+              </li>
+            </ul>
+          </details>
+          <details data-topic="navigation">
+            <summary>Localization, SLAM &amp; Nav2</summary>
+            <p>Study rigid transforms and state estimation, then map and localize a simulated robot before tuning Nav2. MoveIt is a companion path for arms.</p>
+            <ul class="reading">
+              <li data-kind="Book">
+                <a href="https://robots.stanford.edu/probabilistic-robotics/">Probabilistic Robotics ↗</a>
+                <small>Thrun, Burgard and Fox · MIT Press · Book</small>
+                <span class="source-note">Read the Bayes filter, particle filter, occupancy grid and SLAM chapters. Commercial book.</span>
+              </li>
+              <li data-kind="Course">
+                <a href="https://www.edx.org/learn/autonomous-robotics">Autonomous robotics courses ↗</a>
+                <small>edX course catalog · Course</small>
+                <span class="source-note">Browse current courses and review each syllabus and access terms.</span>
+              </li>
+              <li data-kind="Docs">
+                <a href="https://docs.nav2.org/jazzy/">Nav2 documentation for Jazzy ↗</a>
+                <small>Nav2 project · Docs</small>
+                <span class="source-note">Start with the first-time setup guide, then read the costmap and tuning docs.</span>
+              </li>
+              <li data-kind="Docs" data-topics="simulation">
+                <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic documentation ↗</a>
+                <small>Gazebo project · Docs</small>
+                <span class="source-note">Build a world with simulated sensors and bridge it into ROS 2.</span>
+              </li>
+              <li data-kind="Repository">
+                <a href="https://github.com/SteveMacenski/slam_toolbox">SLAM Toolbox ↗</a>
+                <small>ROS navigation community · Repository</small>
+                <span class="source-note">Build and save a 2D map, then inspect pose graphs and loop closure.</span>
+              </li>
+              <li data-kind="Repository">
+                <a href="https://github.com/cra-ros-pkg/robot_localization">robot_localization source and setup ↗</a>
+                <small>ROS package maintainers · Repository</small>
+                <span class="source-note">Fuse wheel odometry and IMU with the EKF, then check frames and covariances.</span>
+              </li>
+              <li data-kind="Research collection" data-topics="arms industry">
+                <a href="https://www.ri.cmu.edu/">Robotics Institute ↗</a>
+                <small>Carnegie Mellon University · Research collection</small>
+                <span class="source-note">Browse research groups, publications and projects across robotics.</span>
+              </li>
+              <li data-kind="Repository">
+                <a href="https://github.com/ros-navigation/navigation2">Navigation2 ↗</a>
+                <small>Navigation2 maintainers · Repository</small>
+                <span class="source-note">Trace a goal through behavior trees, planning and control.</span>
+              </li>
+              <li data-kind="Docs">
                 <a href="https://docs.mrpt.org/">MRPT documentation</a>
                 <small>Mobile Robot Programming Toolkit project · Docs</small>
                 <span class="source-note">Read the C++ APIs for pose representations, maps and probabilistic estimation.</span>
               </li>
-            </ul>
-          </details>
-          <details data-collection="hardware-engineering">
-            <summary>Hardware, sensors &amp; actuators</summary>
-            <p>Trace power, sensing and communications between the host and a motor or sensor. Pick a documented reference design and compare its interfaces before choosing hardware.</p>
-            <ul class="reading">
-              <li data-kind="Docs" data-also-in="production">
-                <a href="https://docs.zephyrproject.org/latest/">Zephyr RTOS documentation</a>
-                <small>Zephyr Project · Docs</small>
-                <span class="source-note">Study device descriptions, drivers and scheduling for a microcontroller sensor node.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="production control">
-                <a href="https://docs.simplefoc.com/">SimpleFOC documentation</a>
-                <small>SimpleFOC project · Docs</small>
-                <span class="source-note">Learn how current sensing, rotor position and field-oriented control fit into a small motor-control stack.</span>
-              </li>
-              <li data-kind="Repository" data-also-in="hardware">
-                <a href="https://github.com/nasa-jpl/open-source-rover">JPL Open Source Rover</a>
-                <small>NASA Jet Propulsion Laboratory · Repository</small>
-                <span class="source-note">Study the mechanical, electrical and software interfaces in a documented rocker-bogie platform.</span>
-              </li>
-              <li data-kind="Repository" data-also-in="china hardware">
-                <a href="https://github.com/unitreerobotics/unitree_sdk2">Unitree SDK 2</a>
-                <small>Unitree Robotics · China · Repository</small>
-                <span class="source-note">Review the official SDK, supported devices and links to model-specific documentation.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="china hardware">
-                <a href="https://developer.deeprobotics.cn/docs/lite3/sdk/">DEEP Robotics Lite3 SDK</a>
-                <small>DEEP Robotics · China · Docs</small>
-                <span class="source-note">Read the developer interface and message definitions for a documented quadruped.</span>
-              </li>
-              <li data-kind="Hardware guide" data-also-in="china hardware">
-                <a href="https://developer.d-robotics.cc/rdk_doc_center/en">D-Robotics RDK resource center</a>
-                <small>D-Robotics · China · Hardware guide</small>
-                <span class="source-note">Check edge-board setup, models and device interfaces for the RDK family.</span>
-              </li>
-              <li data-kind="Hardware guide" data-also-in="china jetson">
-                <a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/">Seeed Studio Jetson wiki</a>
-                <small>Seeed Studio · China · Hardware guide</small>
-                <span class="source-note">Check carrier-specific Jetson setup and peripheral notes against the board model and JetPack version.</span>
-              </li>
-              <li data-kind="Hardware guide" data-also-in="china hardware">
-                <a href="https://wiki.dfrobot.com/">DFRobot documentation</a>
-                <small>DFRobot · China · Hardware guide</small>
-                <span class="source-note">Find sensor datasheets, pinouts and sample code for inexpensive bench experiments.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="china industry">
-                <a href="https://developer.dji.com/">DJI developer portal</a>
-                <small>DJI · China · Docs</small>
-                <span class="source-note">Review SDK scope and supported platforms for aerial imaging and field robotics integration.</span>
-              </li>
-              <li data-kind="Repository" data-also-in="china hardware">
-                <a href="https://github.com/loongOpen/OpenLoong-Hardware">OpenLoong hardware</a>
-                <small>OpenLoong project · China · Repository</small>
-                <span class="source-note">Inspect published humanoid design files and identify the mechanical and electrical interfaces.</span>
+              <li data-kind="Engineering article" data-topics="camera">
+                <a href="https://www.sevensense.ai/our-technology">Visual SLAM technology overview</a>
+                <small>Sevensense · Switzerland · Engineering article</small>
+                <span class="source-note">Read how multi-camera localization is used for mobile robots and identify what you would measure in an independent test.</span>
               </li>
             </ul>
           </details>
-          <details data-collection="industry">
-            <summary>Industrial, fleet &amp; field robotics</summary>
-            <p>Follow one workload through simulation, robot interfaces, integration and replay. Use company documentation for the architecture and examples it actually exposes.</p>
+          <details data-topic="driving">
+            <summary>Automotive autonomy</summary>
+            <p>Replay a recorded drive or use a simulator to study automotive perception, planning and evaluation.</p>
             <ul class="reading">
-              <li data-kind="Course">
-                <a href="https://academy.universal-robots.com/">Universal Robots Academy</a>
-                <small>Universal Robots · Denmark · Course</small>
-                <span class="source-note">Find cobot training and check which modules and workcell exercises match your controller.</span>
+              <li data-kind="Docs" data-cases="openpilot">
+                <a href="https://docs.comma.ai/">openpilot documentation ↗</a>
+                <small>comma.ai · Docs</small>
+                <span class="source-note">Read the project scope and the functions the driver-assistance system performs.</span>
               </li>
-              <li data-kind="Repository" data-also-in="ros">
-                <a href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver">Universal Robots ROS 2 driver</a>
-                <small>Universal Robots and ROS-Industrial contributors · Repository</small>
-                <span class="source-note">Study hardware interfaces, calibration, controllers and supported ROS distributions.</span>
+              <li data-kind="Repository" data-cases="openpilot">
+                <a href="https://github.com/commaai/openpilot">openpilot source code ↗</a>
+                <small>comma.ai · Repository</small>
+                <span class="source-note">Start with the README and developer tools to orient yourself in the repository.</span>
               </li>
+              <li data-kind="Tutorial" data-cases="openpilot">
+                <a href="https://docs.comma.ai/how-to/replay-a-drive/">Replay a drive ↗</a>
+                <small>comma.ai · Tutorial</small>
+                <span class="source-note">Use the documented demo replay to inspect a recorded drive on a PC.</span>
+              </li>
+              <li data-kind="Docs" data-cases="openpilot">
+                <a href="https://docs.comma.ai/concepts/logs/">Log and video formats ↗</a>
+                <small>comma.ai · Docs</small>
+                <span class="source-note">Learn how recordings, video streams, and log readers are organized.</span>
+              </li>
+              <li data-kind="Repository" data-cases="openpilot">
+                <a href="https://github.com/commaai/openpilot/blob/master/openpilot/tools/sim/README.md">Simulation tools ↗</a>
+                <small>comma.ai · Repository</small>
+                <span class="source-note">Read the supported simulator setup and separate simulated inputs from recorded inputs.</span>
+              </li>
+              <li data-kind="Docs" data-topics="simulation">
+                <a href="https://carla.readthedocs.io/en/latest/">CARLA documentation</a>
+                <small>CARLA project · Docs</small>
+                <span class="source-note">Use a simulator for automotive camera and LiDAR experiments and repeatable driving scenarios.</span>
+              </li>
+              <li data-kind="Docs" data-topics="simulation control">
+                <a href="https://f1tenth-gym.readthedocs.io/en/stable/">F1TENTH Gym</a>
+                <small>F1TENTH project · Docs</small>
+                <span class="source-note">Practice vehicle-model and controller evaluation in simulated small-scale racing.</span>
+              </li>
+              <li data-kind="Dataset" data-topics="datasets">
+                <a href="https://waymo.com/open/">Waymo Open Dataset</a>
+                <small>Waymo · Dataset</small>
+                <span class="source-note">Compare perception, motion and driving datasets and read their individual evaluation and usage terms.</span>
+              </li>
+              <li data-kind="Engineering article" data-topics="simulation">
+                <a href="https://waymo.com/research/waymax/">Waymax data-driven simulation</a>
+                <small>Waymo Research · Engineering article</small>
+                <span class="source-note">Read how the authors use real-world driving data in closed-loop simulation.</span>
+              </li>
+              <li data-kind="Engineering article" data-topics="simulation">
+                <a href="https://www.waabi.ai/insights/how-waabi-world-works">How Waabi World works</a>
+                <small>Waabi · Canada · Engineering article</small>
+                <span class="source-note">Study a company’s closed-loop driving simulation workflow and the role of sensor simulation.</span>
+              </li>
+            </ul>
+          </details>
+          <details data-topic="industry">
+            <summary>Industrial, fleet &amp; field integration</summary>
+            <p>Follow one workflow through device interfaces, integration and replay. Use vendor documentation to inspect supported hardware and protocols.</p>
+            <ul class="reading">
               <li data-kind="Course">
                 <a href="https://www.kuka.com/en-de/services/kuka-college">KUKA College</a>
                 <small>KUKA · Germany · Course</small>
@@ -1827,138 +1693,188 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Intrinsic · Engineering hub</small>
                 <span class="source-note">Study the vendor’s industrial skill, simulation and workcell concepts.</span>
               </li>
-              <li data-kind="Docs" data-also-in="navigation">
+              <li data-kind="Docs" data-topics="navigation">
                 <a href="https://openrmf.readthedocs.io/en/latest/">Open-RMF documentation</a>
                 <small>Open-RMF contributors · Docs</small>
                 <span class="source-note">Study fleet adapters, traffic coordination and shared facility interfaces.</span>
               </li>
-              <li data-kind="Dataset" data-also-in="datasets">
-                <a href="https://waymo.com/open/">Waymo Open Dataset</a>
-                <small>Waymo · Dataset</small>
-                <span class="source-note">Compare perception, motion and driving datasets and read their individual evaluation and usage terms.</span>
-              </li>
-              <li data-kind="Docs" data-also-in="simulation">
+              <li data-kind="Docs" data-topics="simulation">
                 <a href="https://docs.px4.io/main/en/">PX4 documentation</a>
                 <small>PX4 project · Docs</small>
                 <span class="source-note">Use software-in-the-loop simulation to study the flight stack, estimation and logging interfaces.</span>
               </li>
-              <li data-kind="Docs" data-also-in="simulation">
+              <li data-kind="Docs" data-topics="simulation">
                 <a href="https://ardupilot.org/ardupilot/">ArduPilot documentation</a>
                 <small>ArduPilot project · Docs</small>
                 <span class="source-note">Compare supported aerial and ground platforms and practice with the simulator.</span>
               </li>
-              <li data-kind="Hardware guide" data-also-in="hardware">
+              <li data-kind="Hardware guide" data-topics="hardware-engineering">
                 <a href="https://bluerobotics.com/learn/">Blue Robotics technical guides</a>
                 <small>Blue Robotics · Hardware guide</small>
                 <span class="source-note">Study documented underwater robot components, maintenance and electrical interfaces.</span>
               </li>
-              <li data-kind="Course" data-also-in="singapore">
-                <a href="https://www.tp.edu.sg/schools-and-courses/adult-learners/all-courses/short-courses/vision-assisted-robotics.html">Vision-Assisted Robotics</a>
-                <small>Temasek Polytechnic · Singapore · Course</small>
-                <span class="source-note">Review the course outline for integrating machine vision into an industrial robot cell.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="engineering">
-            <summary>Engineering articles &amp; project portals</summary>
-            <p>Select a write-up with a reproducible experiment, a measurement or an interface you can inspect. Use it to design a small test in your own project.</p>
-            <ul class="reading">
-              <li data-kind="Engineering hub" data-also-in="jetson">
-                <a href="https://www.jetson-ai-lab.com/projects/">Jetson AI Lab project catalog</a>
-                <small>NVIDIA Jetson AI Lab · Engineering hub</small>
-                <span class="source-note">Find a project compatible with your board and compare its model and runtime requirements.</span>
-              </li>
-              <li data-kind="Engineering article" data-also-in="simulation">
-                <a href="https://developer.nvidia.com/blog/train-a-quadruped-locomotion-policy-and-simulate-cloth-manipulation-with-nvidia-isaac-lab-and-newton">Newton and Isaac Lab workflow</a>
-                <small>NVIDIA Technical Blog · Engineering article</small>
-                <span class="source-note">Follow a practical physics and robot learning workflow and record the versions it uses.</span>
-              </li>
-              <li data-kind="Engineering article" data-also-in="ros">
-                <a href="https://foxglove.dev/blog/measuring-and-improving-mcap-performance">Measuring and improving MCAP performance</a>
-                <small>Foxglove · Engineering article</small>
-                <span class="source-note">Study the write benchmarks and use the methodology to compare bag logging on your target.</span>
-              </li>
-              <li data-kind="Engineering article" data-also-in="vla">
-                <a href="https://bostondynamics.com/blog/training-a-humanoid-robot-for-hard-work/">Training a humanoid robot for hard work</a>
-                <small>Boston Dynamics · Engineering article</small>
-                <span class="source-note">Read how the team describes training and evaluates robot manipulation capabilities.</span>
-              </li>
-              <li data-kind="Research collection" data-also-in="industry control">
+              <li data-kind="Research collection" data-topics="control">
                 <a href="https://rsl.ethz.ch/research/researchtopics/legged-locomotion.html">Legged locomotion research</a>
                 <small>Robotic Systems Lab · ETH Zürich · Research collection</small>
                 <span class="source-note">Read how the research team models locomotion and evaluates quadrupeds in challenging terrain.</span>
               </li>
-              <li data-kind="Engineering article" data-also-in="simulation industry">
-                <a href="https://waymo.com/research/waymax/">Waymax data-driven simulation</a>
-                <small>Waymo Research · Engineering article</small>
-                <span class="source-note">Read how the authors use real-world driving data in closed-loop simulation.</span>
+              <li data-kind="Research collection" data-regions="singapore">
+                <a href="https://nrp.gov.sg/capability-development/project-highlights/">National Robotics Programme project highlights</a>
+                <small>National Robotics Programme · Singapore · Research collection</small>
+                <span class="source-note">Browse applied robotics projects and identify which institutions and use cases they involve.</span>
               </li>
-              <li data-kind="Engineering hub" data-also-in="ros">
-                <a href="https://discourse.openrobotics.org/">ROS Discourse</a>
-                <small>Open Robotics community · Engineering hub</small>
-                <span class="source-note">Follow release changes and design discussions, and confirm technical details in the versioned documentation.</span>
+              <li data-kind="Docs" data-regions="singapore">
+                <a href="https://www.singhealth.com.sg/news/robotics/romi-h-empanelment-programme-2026">RoMi-H hospital robot interoperability</a>
+                <small>SingHealth · Singapore · Docs</small>
+                <span class="source-note">Read what an applied programme asks vendors to demonstrate for shared infrastructure and fleet integration.</span>
               </li>
-              <li data-kind="Engineering article" data-also-in="vla">
+            </ul>
+          </details>
+          <details data-topic="arms">
+            <summary>Arm motion &amp; teleoperation</summary>
+            <p>Start with frames, calibration and motion planning, then record a repeatable teleoperated task.</p>
+            <ul class="reading">
+              <li data-kind="Tutorial" data-topics="control">
+                <a href="https://moveit.picknik.ai/main/doc/tutorials/tutorials.html">MoveIt 2 tutorials ↗</a>
+                <small>MoveIt project · Tutorial</small>
+                <span class="source-note">Practice planning scenes, IK and trajectories on a simulated arm. Select your distro.</span>
+              </li>
+              <li data-kind="Tutorial">
+                <a href="https://huggingface.co/docs/lerobot/main/so101">SO-101 setup, calibration and teleoperation ↗</a>
+                <small>Hugging Face · LeRobot · Tutorial</small>
+                <span class="source-note">Calibrate a small arm and record consistent demonstrations.</span>
+              </li>
+              <li data-kind="Research collection" data-topics="navigation">
+                <a href="https://www.grasp.upenn.edu/">GRASP Laboratory ↗</a>
+                <small>University of Pennsylvania · Research collection</small>
+                <span class="source-note">Browse research in robot perception, autonomy, aerial robotics and manipulation.</span>
+              </li>
+              <li data-kind="Course" data-topics="industry">
+                <a href="https://academy.universal-robots.com/">Universal Robots Academy</a>
+                <small>Universal Robots · Denmark · Course</small>
+                <span class="source-note">Find cobot training and check which modules and workcell exercises match your controller.</span>
+              </li>
+              <li data-kind="Repository" data-topics="ros industry">
+                <a href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver">Universal Robots ROS 2 driver</a>
+                <small>Universal Robots and ROS-Industrial contributors · Repository</small>
+                <span class="source-note">Study hardware interfaces, calibration, controllers and supported ROS distributions.</span>
+              </li>
+              <li data-kind="Research collection" data-topics="control" data-regions="singapore">
+                <a href="https://cde.nus.edu.sg/research-centres-and-facilities/advanced-robotics-centre-arc/">NUS Advanced Robotics Centre</a>
+                <small>National University of Singapore · Research collection</small>
+                <span class="source-note">Find university research groups and follow their robotics projects and publications.</span>
+              </li>
+            </ul>
+          </details>
+          <details data-topic="vla">
+            <summary>Learning policies &amp; VLA</summary>
+            <p>Train a simple imitation-learning baseline, then evaluate a VLA on held-out tasks using the same success criteria.</p>
+            <ul class="reading">
+              <li data-kind="Tutorial">
+                <a href="https://huggingface.co/docs/lerobot/main/act">ACT imitation-learning baseline ↗</a>
+                <small>Hugging Face · LeRobot · Tutorial</small>
+                <span class="source-note">Train an action-chunking baseline for manipulating objects.</span>
+              </li>
+              <li data-kind="Tutorial">
+                <a href="https://huggingface.co/docs/lerobot/main/smolvla">SmolVLA fine-tuning and deployment ↗</a>
+                <small>Hugging Face · LeRobot · Tutorial</small>
+                <span class="source-note">Evaluate instruction-following against ACT and inspect latency and failure modes.</span>
+              </li>
+              <li data-kind="Docs" data-cases="gemini">
+                <a href="https://deepmind.google/models/gemini-robotics/">Gemini Robotics model family ↗</a>
+                <small>Google DeepMind · Docs</small>
+                <span class="source-note">See the model lineup and the roles of the action and embodied reasoning models.</span>
+              </li>
+              <li data-kind="Docs" data-cases="gemini">
+                <a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/">Gemini Robotics 2.5 research announcement ↗</a>
+                <small>Google DeepMind · Docs</small>
+                <span class="source-note">Read about dexterity, evaluation, and the partner rollout of the action model.</span>
+              </li>
+              <li data-kind="Tutorial" data-cases="gemini">
+                <a href="https://ai.google.dev/gemini-api/docs/robotics-overview">Gemini Robotics ER 2 API quickstart ↗</a>
+                <small>Google AI for Developers · Tutorial</small>
+                <span class="source-note">Try the preview endpoint on image pointing, object localization, and task progress.</span>
+              </li>
+              <li data-kind="Docs" data-cases="gemini">
+                <a href="https://deepmind.google/models/model-cards/gemini-robotics-er-2/">Gemini Robotics ER 2 model card ↗</a>
+                <small>Google DeepMind · Docs</small>
+                <span class="source-note">Check evaluations, intended uses, and limitations before designing your own benchmark.</span>
+              </li>
+              <li data-kind="Engineering article">
+                <a href="https://bostondynamics.com/blog/training-a-humanoid-robot-for-hard-work/">Training a humanoid robot for hard work</a>
+                <small>Boston Dynamics · Engineering article</small>
+                <span class="source-note">Read how the team describes training and evaluates robot manipulation capabilities.</span>
+              </li>
+              <li data-kind="Engineering article">
                 <a href="https://www.figure.ai/news/helix">Helix humanoid policy architecture</a>
                 <small>Figure · Engineering article</small>
                 <span class="source-note">Study the stated separation between semantic reasoning and learned control, and note the published evaluation scope.</span>
               </li>
-              <li data-kind="Engineering article" data-also-in="simulation industry">
-                <a href="https://www.waabi.ai/insights/how-waabi-world-works">How Waabi World works</a>
-                <small>Waabi · Canada · Engineering article</small>
-                <span class="source-note">Study a company’s closed-loop driving simulation workflow and the role of sensor simulation.</span>
-              </li>
-              <li data-kind="Engineering article" data-also-in="navigation camera">
-                <a href="https://www.sevensense.ai/our-technology">Visual SLAM technology overview</a>
-                <small>Sevensense · Switzerland · Engineering article</small>
-                <span class="source-note">Read how multi-camera localization is used for mobile robots and identify what you would measure in an independent test.</span>
-              </li>
-            </ul>
-          </details>
-          <details data-collection="china">
-            <summary>China</summary>
-            <p>Start with a published dataset or developer guide. Check the robot embodiment, hardware revision, license and available software before committing to a project.</p>
-            <ul class="reading">
-              <li data-kind="Research collection" data-also-in="universities vla">
+              <li data-kind="Research collection" data-regions="china">
                 <a href="https://iiis.tsinghua.edu.cn/en/Research/Research_Groups/Tsinghua_Embodied_AI_Lab.htm">Tsinghua Embodied AI Lab</a>
                 <small>Tsinghua University · China · Research collection</small>
                 <span class="source-note">Browse embodied intelligence research from the lab and follow its paper or code links.</span>
               </li>
-              <li data-kind="Repository" data-also-in="vla">
+              <li data-kind="Repository" data-regions="china">
                 <a href="https://github.com/AgibotTech">AgiBot open-source projects</a>
                 <small>AgiBot · China · Repository</small>
                 <span class="source-note">Find project-specific simulation and hardware releases and read each repository’s scope and license.</span>
               </li>
             </ul>
           </details>
-          <details data-collection="singapore">
-            <summary>Singapore</summary>
-            <p>Start with NUS and NTU research, then read the National Robotics Programme and SingHealth resources to see how prototypes connect to industrial and field applications.</p>
+          <details data-topic="datasets">
+            <summary>Datasets &amp; benchmarks</summary>
+            <p>Compare the robot embodiment, camera and state observations, action units, license and evaluation split before choosing data for a policy.</p>
             <ul class="reading">
-              <li data-kind="Research collection" data-also-in="universities">
-                <a href="https://cde.nus.edu.sg/research-centres-and-facilities/advanced-robotics-centre-arc/">NUS Advanced Robotics Centre</a>
-                <small>National University of Singapore · Research collection</small>
-                <span class="source-note">Find university research groups and follow their robotics projects and publications.</span>
+              <li data-kind="Docs" data-topics="vla arms">
+                <a href="https://huggingface.co/docs/lerobot/main/lerobot-dataset-v3">LeRobotDataset v3</a>
+                <small>Hugging Face · LeRobot · Docs</small>
+                <span class="source-note">Inspect the episode format before downloading or converting a dataset.</span>
               </li>
-              <li data-kind="Research collection" data-also-in="universities">
-                <a href="https://www.ntu.edu.sg/rrc/home">NTU Robotics Research Centre</a>
-                <small>Nanyang Technological University · Singapore · Research collection</small>
-                <span class="source-note">Browse research groups working on robotics and related systems.</span>
+              <li data-kind="Dataset" data-topics="vla">
+                <a href="https://robotics-transformer-x.github.io/">Open X-Embodiment</a>
+                <small>Open X-Embodiment collaboration · project authors · Dataset</small>
+                <span class="source-note">Compare demonstrations from multiple robot embodiments and inspect each constituent dataset’s action space.</span>
               </li>
-              <li data-kind="Research collection" data-also-in="universities">
-                <a href="https://www.ntu.edu.sg/cartin/about-us">Centre for Advanced Robotics Technology Innovation</a>
-                <small>NTU Singapore · Research collection</small>
-                <span class="source-note">Study the research programme’s scope and find projects in advanced robotics.</span>
+              <li data-kind="Dataset" data-topics="vla">
+                <a href="https://rail-berkeley.github.io/bridgedata/">BridgeData V2</a>
+                <small>Berkeley Robot Learning Lab · Dataset</small>
+                <span class="source-note">Explore real tabletop demonstrations and their robot and camera setup.</span>
               </li>
-              <li data-kind="Research collection" data-also-in="industry">
-                <a href="https://nrp.gov.sg/capability-development/project-highlights/">National Robotics Programme project highlights</a>
-                <small>National Robotics Programme · Singapore · Research collection</small>
-                <span class="source-note">Browse applied robotics projects and identify which institutions and use cases they involve.</span>
+              <li data-kind="Dataset" data-topics="vla">
+                <a href="https://droid-dataset.github.io/">DROID robot demonstrations</a>
+                <small>DROID research collaborators · Dataset</small>
+                <span class="source-note">Compare a real-world manipulation corpus with the tasks and hardware in your own project.</span>
               </li>
-              <li data-kind="Docs" data-also-in="industry">
-                <a href="https://www.singhealth.com.sg/news/robotics/romi-h-empanelment-programme-2026">RoMi-H hospital robot interoperability</a>
-                <small>SingHealth · Singapore · Docs</small>
-                <span class="source-note">Read what an applied programme asks vendors to demonstrate for shared infrastructure and fleet integration.</span>
+              <li data-kind="Dataset" data-topics="vla" data-regions="china">
+                <a href="https://rh20t.github.io/">RH20T</a>
+                <small>Shanghai Jiao Tong University and collaborators · China · Dataset</small>
+                <span class="source-note">Inspect RGB-D, force, audio and action modalities before deciding what your model can use.</span>
+              </li>
+              <li data-kind="Dataset" data-topics="vla" data-regions="china">
+                <a href="https://x-humanoid-robomind.github.io/">RoboMIND</a>
+                <small>Beijing Humanoid Robot Innovation Center and collaborators · China · Dataset</small>
+                <span class="source-note">Study multi-embodiment collection, task annotations, and the available success and failure demonstrations.</span>
+              </li>
+              <li data-kind="Dataset" data-topics="vla" data-regions="china">
+                <a href="https://github.com/OpenDriveLab/AgiBot-World">AgiBot World</a>
+                <small>AgiBot and OpenDriveLab · China · Dataset</small>
+                <span class="source-note">Inspect the project’s demonstrations, formats, and evaluation materials.</span>
+              </li>
+              <li data-kind="Dataset" data-topics="vla">
+                <a href="https://github.com/rai-opensource/hold">HOLD loco-manipulation dataset</a>
+                <small>RAI Institute and Boston Dynamics · Dataset</small>
+                <span class="source-note">Separate motion-capture data from trajectories retargeted to a robot when choosing a training representation.</span>
+              </li>
+              <li data-kind="Repository" data-topics="vla simulation">
+                <a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO manipulation benchmark</a>
+                <small>LIBERO research team · Repository</small>
+                <span class="source-note">Compare simulation results using the same task suite, starting conditions, and evaluation protocol.</span>
+              </li>
+              <li data-kind="Repository" data-topics="vla" data-regions="china">
+                <a href="https://github.com/2toINF/X-VLA">X-VLA source and checkpoints</a>
+                <small>Tsinghua AIR, Shanghai AI Lab and collaborators · China · Repository</small>
+                <span class="source-note">Compare soft prompts and embodiment-specific action interfaces with other VLA implementations.</span>
               </li>
             </ul>
           </details>
@@ -2125,106 +2041,130 @@ progress::-moz-progress-bar { background: var(--teal); }
 
   const catalog = document.querySelector(".library-catalog");
   const menu = document.querySelector(".collection-menu");
-  const categoryButtons = [...menu.querySelectorAll("[data-source-category]")];
+  const domainButtons = [...menu.querySelectorAll("[data-domain]")];
   const compactLibrary = matchMedia("(max-width: 760px)");
   const mobileCategory = document.querySelector("#mobile-category");
   const sourceTitle = document.querySelector("#source-title");
   const search = document.querySelector("#source-query");
   const searchLabel = document.querySelector("#source-query-label");
   const kind = document.querySelector("#source-kind");
+  const region = document.querySelector("#source-region");
   const sourceCount = document.querySelector("#source-count");
   const guide = document.querySelector("#source-guide");
   const list = document.querySelector("#source-list");
   const more = document.querySelector("#more-sources");
+  const topicPicker = document.querySelector("#topic-picker");
+  const topicList = document.querySelector("#source-topics");
+  const caseScope = document.querySelector("#case-source-scope");
   const kindNames = new Map([...kind.options].map(option => [option.value, option.textContent]));
-  const collections = new Map(categoryButtons.map(button => [
-    button.dataset.sourceCategory, button.firstElementChild.textContent,
+  const regionNames = new Map([...region.options].map(option => [option.value, option.textContent]));
+  const subjects = new Map(domainButtons.filter(button => button.dataset.domain).map(button => [
+    button.dataset.domain,
+    {title: button.firstElementChild.textContent, topics: button.dataset.domainTopics.split(" ")},
   ]));
-  const guides = new Map([
-    ["platform", "Match your Jetson Linux, JetPack, Ubuntu, ROS 2 and Gazebo versions before installing packages or flashing hardware."],
+  const topicSubjects = new Map([...subjects].flatMap(([key, subject]) => subject.topics.map(topic => [topic, key])));
+  const topics = new Map();
+  const sources = new Map();
+  const cases = new Map([
+    ["openpilot", {title: "openpilot", subject: "autonomy"}],
+    ["jetsonhacks", {title: "JetsonHacks", subject: "sensing"}],
+    ["gemini", {title: "Gemini Robotics", subject: "learning"}],
   ]);
-  const stageCollections = {
+  const stageTopics = {
     foundation: ["systems"],
     camera: ["camera", "linux"],
     perception: ["jetson", "camera"],
     localization: ["navigation"],
     navigation: ["navigation"],
-    manipulation: ["vla"],
+    manipulation: ["arms"],
     vla: ["vla"],
-    production: ["production"],
+    production: ["deployment"],
   };
-  const sources = new Map();
 
-  function addSource({ link, meta, note, kind, collectionKeys, stage = "" }) {
+  function words(value) {
+    return value ? value.split(/\s+/) : [];
+  }
+
+  function sourceURL(link) {
     const url = new URL(link.href);
     url.pathname = url.pathname.replace(/\/+$/, "") || "/";
-    const key = url.href;
+    return url.href;
+  }
+
+  function addSource(item, sourceTopics, sourceRegions = [], sourceCases = [], stage = "") {
+    const link = item.matches("a") ? item : item.querySelector("a");
+    const key = sourceURL(link);
     if (!sources.has(key)) {
-      sources.set(key, { link, meta, note, kind, collectionNotes: new Map(), stages: new Set() });
+      const classification = item.dataset.kind || "Docs";
+      const metadata = item.querySelector("small")?.textContent || new URL(key).hostname;
+      const suffix = ` · ${classification}`;
+      const publisher = metadata.endsWith(suffix) ? metadata.slice(0, -suffix.length) : metadata;
+      sources.set(key, {
+        link, publisher, kind: classification,
+        note: item.querySelector(".source-note")?.textContent || "",
+        topics: new Set(), regions: new Set(), cases: new Set(), stages: new Set(),
+      });
     }
     const source = sources.get(key);
-    collectionKeys.forEach(collection => {
-      if (!source.collectionNotes.has(collection)) source.collectionNotes.set(collection, note);
-    });
+    sourceTopics.forEach(value => source.topics.add(value));
+    sourceRegions.forEach(value => source.regions.add(value));
+    sourceCases.forEach(value => source.cases.add(value));
     if (stage) source.stages.add(stage);
   }
 
-  catalog.querySelectorAll("[data-collection]").forEach(group => {
-    const collection = group.dataset.collection;
-    guides.set(collection, group.querySelector("p").textContent);
-    group.querySelectorAll(".reading li").forEach(item => addSource({
-      link: item.querySelector("a"),
-      meta: item.querySelector("small").textContent,
-      note: item.querySelector(".source-note").textContent,
-      kind: item.dataset.kind,
-      collectionKeys: [collection, ...(item.dataset.alsoIn?.split(/\s+/) || [])],
-    }));
+  catalog.querySelectorAll("[data-topic]").forEach(group => {
+    const topic = group.dataset.topic;
+    topics.set(topic, {name: group.querySelector("summary").textContent, guide: group.querySelector("p").textContent});
+    group.querySelectorAll(".reading li").forEach(item => {
+      addSource(item, [topic, ...words(item.dataset.topics)], words(item.dataset.regions), words(item.dataset.cases));
+    });
   });
-
   stages.forEach(stage => {
-    stage.querySelectorAll(".reading li").forEach(item => addSource({
-      link: item.querySelector("a"),
-      meta: item.querySelector("small").textContent,
-      note: "",
-      kind: item.dataset.kind,
-      collectionKeys: [...stageCollections[stage.id], ...(item.dataset.alsoIn?.split(/\s+/) || [])],
-      stage: stage.querySelector(".stage-heading").textContent,
-    }));
+    const stageName = stage.querySelector(".stage-heading").textContent;
+    stage.querySelectorAll(".reading li").forEach(item => {
+      const link = item.querySelector("a");
+      const key = sourceURL(link);
+      const url = new URL(key);
+      const regions = words(item.dataset.alsoIn).filter(tag => regionNames.has(tag));
+      let tags = stageTopics[stage.id];
+      if (stage.id === "foundation" && url.hostname === "docs.ros.org") tags = ["ros"];
+      if (stage.id === "production" && (url.hostname.endsWith(".espressif.com") || url.hostname === "arm-software.github.io")) tags = ["production"];
+      if (stage.id === "production" && url.hostname === "docs.ros.org") tags = ["ros", "production"];
+      if (stage.id === "vla" && item.dataset.kind === "Dataset") tags = ["datasets", "vla"];
+      addSource(item, sources.has(key) ? [] : tags, regions, [], stageName);
+    });
   });
+  document.querySelectorAll(".inline-links a").forEach(link => addSource(link, ["deployment"]));
 
-  document.querySelectorAll(".inline-links a").forEach(link => addSource({
-    link,
-    meta: new URL(link.href).hostname,
-    note: "",
-    kind: "Docs",
-    collectionKeys: ["platform"],
-  }));
-
-  const pageSize = 8;
-  let collection = "";
-  let expanded = false;
   const allSources = [...sources.values()];
+  const pageSize = 8;
+  let subject = "";
+  let topic = "";
+  let caseStudy = "";
+  let expanded = false;
+
+  function inSubject(source, value) {
+    return !value || subjects.get(value).topics.some(key => source.topics.has(key));
+  }
 
   function libraryRow(source) {
     const item = document.createElement("li");
     const main = document.createElement("div");
     const meta = document.createElement("small");
-    const collectionTitle = collections.get(collection || source.collectionNotes.keys().next().value);
-    const description = source.collectionNotes.get(collection) || source.note;
-    const kindSuffix = ` · ${source.kind}`;
-    const publisher = source.meta.endsWith(kindSuffix) ? source.meta.slice(0, -kindSuffix.length) : source.meta;
     const link = source.link.cloneNode(true);
-    link.textContent = link.textContent.replace(/ ↗$/, "\u00a0↗");
-    meta.textContent = collection ? publisher : `${publisher} · ${collectionTitle}`;
+    link.textContent = link.textContent.replace(/ ↗$/, "");
+    const firstTopic = [...source.topics].find(key => !subject || topicSubjects.get(key) === subject);
+    const topicName = topics.get(firstTopic)?.name;
+    meta.textContent = !topic && !caseStudy && topicName ? `${source.publisher} · ${topicName}` : source.publisher;
     main.append(link, meta);
-    if (description) {
+    if (source.note) {
       const note = document.createElement("span");
       note.className = "source-note";
-      note.textContent = description;
+      note.textContent = source.note;
       main.append(note);
     }
     item.append(main);
-    if (!collection && !kind.value) {
+    if (!subject && !kind.value) {
       const badge = document.createElement("span");
       badge.className = "badge";
       badge.textContent = source.kind;
@@ -2245,7 +2185,7 @@ progress::-moz-progress-bar { background: var(--teal); }
       list.replaceChildren();
       return;
     }
-    if (!collection || kind.value) {
+    if (!subject || kind.value) {
       list.replaceChildren(resultList(items));
       return;
     }
@@ -2269,49 +2209,76 @@ progress::-moz-progress-bar { background: var(--teal); }
   }
 
   function updateLibrary() {
+    const selectedRegion = region.value;
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const matches = allSources.filter(source => {
       if (kind.value && source.kind !== kind.value) return false;
-      if (collection && !source.collectionNotes.has(collection)) return false;
-      const names = [...source.collectionNotes.keys()].map(key => collections.get(key));
-      const searchable = [source.link.textContent, source.meta, ...source.stages, ...names, ...source.collectionNotes.values()].join(" ").toLowerCase();
+      if (selectedRegion && !source.regions.has(selectedRegion)) return false;
+      if (caseStudy && !source.cases.has(caseStudy)) return false;
+      if (topic ? !source.topics.has(topic) : !inSubject(source, subject)) return false;
+      const descriptions = [
+        source.link.textContent, source.publisher, source.note, ...source.stages,
+        ...[...source.topics].map(key => topics.get(key)?.name),
+        ...[...source.regions].map(key => regionNames.get(key)),
+        ...[...source.cases].map(key => cases.get(key)?.title),
+      ];
+      const searchable = descriptions.join(" ").toLowerCase();
       return terms.every(term => searchable.includes(term));
     });
-    const shown = expanded || collection ? matches : matches.slice(0, pageSize);
+    const shown = expanded || topic || caseStudy || selectedRegion ? matches : matches.slice(0, pageSize);
     const count = matches.length;
     displayResults(shown);
-    sourceCount.textContent = count === 0 ? "No sources match your search."
+    sourceTitle.textContent = caseStudy ? `${cases.get(caseStudy).title} sources`
+      : subject ? subjects.get(subject).title
+      : selectedRegion ? `${regionNames.get(selectedRegion)} sources` : "All sources";
+    sourceCount.textContent = count === 0 ? "No sources match these filters."
       : shown.length < count ? `Showing ${shown.length} of ${count} sources`
       : `${count} ${count === 1 ? "source" : "sources"}`;
-    more.hidden = Boolean(collection) || count <= pageSize;
+    more.hidden = Boolean(topic || caseStudy || selectedRegion) || count <= pageSize;
     more.textContent = expanded ? "Show fewer sources" : "Show all matching sources";
     more.setAttribute("aria-expanded", String(expanded));
   }
 
-  function selectCategory(value) {
-    collection = value;
+  function selectTopic(value) {
+    topic = value;
     expanded = false;
-    const categoryTitle = collections.get(value);
-    sourceTitle.textContent = categoryTitle;
-    mobileCategory.textContent = categoryTitle;
-    guide.textContent = guides.get(value) || "";
+    guide.textContent = topics.get(topic)?.guide || "";
     guide.hidden = !guide.textContent;
-    searchLabel.textContent = value ? "Search this category" : "Search this library";
-    categoryButtons.forEach(button => {
-      const selected = button.dataset.sourceCategory === value;
-      button.setAttribute("aria-pressed", String(selected));
-      const group = button.closest(".collection-group");
-      if (selected && group) group.open = true;
+    topicList.querySelectorAll("[data-filter-topic]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.filterTopic === topic));
     });
     updateLibrary();
   }
 
-  categoryButtons.forEach(button => {
-    const value = button.dataset.sourceCategory;
-    const count = value ? allSources.filter(source => source.collectionNotes.has(value)).length : allSources.length;
-    button.querySelector(".collection-count").textContent = count;
+  function selectSubject(value, activeTopic = "", activeCase = "") {
+    subject = value;
+    caseStudy = activeCase;
+    const selected = subjects.get(subject);
+    mobileCategory.textContent = selected?.title || "All subjects";
+    searchLabel.textContent = selected ? "Search this subject" : "Search sources";
+    caseScope.hidden = !caseStudy;
+    topicPicker.hidden = !selected || Boolean(caseStudy);
+    domainButtons.forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.domain === subject));
+    });
+    const choices = selected && !caseStudy ? ["", ...selected.topics] : [];
+    topicList.replaceChildren(...choices.map(key => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "small-button";
+      button.dataset.filterTopic = key;
+      button.textContent = topics.get(key)?.name || "All topics";
+      button.addEventListener("click", () => selectTopic(key));
+      return button;
+    }));
+    selectTopic(activeTopic);
+  }
+
+  domainButtons.forEach(button => {
+    const value = button.dataset.domain;
+    button.querySelector(".collection-count").textContent = allSources.filter(source => inSubject(source, value)).length;
     button.addEventListener("click", () => {
-      selectCategory(value);
+      selectSubject(value);
       if (compactLibrary.matches) {
         menu.open = false;
         menu.querySelector("summary").focus({preventScroll: true});
@@ -2323,26 +2290,33 @@ progress::-moz-progress-bar { background: var(--teal); }
   const syncCategoryMenu = () => { menu.open = !compactLibrary.matches; };
   compactLibrary.addEventListener("change", syncCategoryMenu);
   syncCategoryMenu();
-  kind.addEventListener("change", () => {
+  [kind, region].forEach(field => field.addEventListener("change", () => {
     expanded = false;
     updateLibrary();
-  });
+  }));
   search.addEventListener("input", updateLibrary);
   more.addEventListener("click", () => {
     expanded = !expanded;
     updateLibrary();
     if (!expanded) search.focus();
   });
-  document.querySelectorAll("[data-library-collection]").forEach(link => {
+  document.querySelector("#clear-case").addEventListener("click", () => {
+    selectSubject(subject);
+    topicList.querySelector("button")?.focus({preventScroll: true});
+  });
+  document.querySelectorAll("[data-library-domain], [data-library-topic], [data-library-case], [data-library-region]").forEach(link => {
     link.addEventListener("click", () => {
+      const target = link.dataset;
       kind.value = "";
       search.value = "";
-      selectCategory(link.dataset.libraryCollection);
+      region.value = target.libraryRegion || "";
+      const subjectKey = target.libraryDomain || topicSubjects.get(target.libraryTopic) || cases.get(target.libraryCase)?.subject || "";
+      selectSubject(subjectKey, target.libraryTopic, target.libraryCase);
     });
   });
   catalog.hidden = true;
   document.querySelector(".library-panel").hidden = false;
-  selectCategory("");
+  selectSubject("");
 
   let printState;
   window.addEventListener("beforeprint", () => {
