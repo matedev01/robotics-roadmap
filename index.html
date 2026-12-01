@@ -351,26 +351,18 @@ progress::-moz-progress-bar { background: var(--teal); }
   text-decoration: none;
 }
 .research-card:hover { background: #eff7f4; border-color: var(--research-accent, #246956); }
-.research-card h3, .research-region h4 { margin: 0 0 7px; font-size: 1.13rem; letter-spacing: -.025em; }
+.research-card h3 { margin: 0 0 7px; font-size: 1.13rem; letter-spacing: -.025em; }
 .research-card h3 { color: #155347; }
-.research-card p, .research-region p { margin: 0; font-size: 1rem; line-height: 1.5; }
-.research-asia { margin-top: 16px; padding: 19px; background: #112d39; color: #fff; border-radius: 12px; }
-.research-asia > h3 { margin: 0 0 12px; font-size: 1.12rem; }
-.research-regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.research-region { display: block; padding: 14px 15px; color: #fff; background: #1d4050; border: 1px solid #587482; border-radius: 8px; text-decoration: none; }
-.research-region:hover { background: #285466; border-color: #9de1cf; }
-.research-region h4 { color: #a4ead8; }
-.research-asia a:focus-visible { outline-color: #9de1cf; }
+.research-card p { margin: 0; font-size: 1rem; line-height: 1.5; }
 @media (max-width: 760px) {
   .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 505px) {
-  .research-grid, .research-regions { grid-template-columns: 1fr; }
+  .research-grid { grid-template-columns: 1fr; }
   .research-card { padding: 13px 15px; }
-  .research-asia { padding: 15px; }
 }
 @media print {
-  .research-card, .research-asia { break-inside: avoid-page; }
+  .research-card { break-inside: avoid-page; }
 }
 .source-subject-heading { margin: 4px 8px 8px; color: #1b4c42; font-size: 1rem; font-weight: 780; }
 .collection-menu nav { gap: 5px; }
@@ -383,7 +375,6 @@ progress::-moz-progress-bar { background: var(--teal); }
 .topic-list [aria-pressed="true"] { background: #e0f0eb; color: #124a3f; border-color: #428577; }
 .case-source-scope { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 13px; }
 .case-source-scope .small-button { font-size: .88rem; }
-.library-controls { grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(150px, .75fr)); }
 .library-controls select {
   appearance: none;
   padding-right: 29px;
@@ -393,16 +384,9 @@ progress::-moz-progress-bar { background: var(--teal); }
   background-size: 6px 6px;
   background-repeat: no-repeat;
 }
-@media (max-width: 1030px) {
-  .library-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .source-query-field { grid-column: 1 / -1; }
-}
 @media (max-width: 760px) {
   .source-subject-heading { display: none; }
   .topic-list .small-button { min-height: 44px; }
-}
-@media (max-width: 505px) {
-  .library-controls { grid-template-columns: 1fr; }
 }
 @media print {
   .topic-picker, .case-source-scope { display: none !important; }
@@ -719,8 +703,8 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Docs"><a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html">NVIDIA Container Toolkit ↗</a><small>NVIDIA · Docs</small></li>
               <li data-kind="Docs"><a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices ↗</a><small>Docker · Docs</small></li>
               <li data-kind="Tutorial"><a href="https://docs.ros.org/en/jazzy/Tutorials/Demos/Real-Time-Programming.html">ROS 2 real-time programming ↗</a><small>Open Robotics · Tutorial</small></li>
-              <li data-kind="Docs" data-also-in="china"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos.html">ESP-IDF FreeRTOS ↗</a><small>Espressif · Docs</small></li>
-              <li data-kind="Docs" data-also-in="china"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">ESP-IDF over-the-air updates and rollback ↗</a><small>Espressif · Docs</small></li>
+              <li data-kind="Docs"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos.html">ESP-IDF FreeRTOS ↗</a><small>Espressif · Docs</small></li>
+              <li data-kind="Docs"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">ESP-IDF over-the-air updates and rollback ↗</a><small>Espressif · Docs</small></li>
               <li data-kind="Docs"><a href="https://arm-software.github.io/CMSIS_6/latest/General/index.html">Arm CMSIS documentation ↗</a><small>Arm · Docs</small></li>
               <li data-kind="Docs"><a href="https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html">AWS IoT Core MQTT ↗</a><small>Amazon Web Services · Docs</small></li>
             </ul>
@@ -758,19 +742,6 @@ progress::-moz-progress-bar { background: var(--teal); }
         <h3>Manipulation &amp; robot learning</h3>
         <p>Arm motion, teleoperation, imitation learning, VLA policies and datasets.</p>
       </a>
-    </div>
-    <div class="research-asia">
-      <h3>Browse by publisher region</h3>
-      <div class="research-regions">
-        <a class="research-region" href="#library" id="china-sources" data-library-region="china">
-          <h4>China</h4>
-          <p>VLA datasets, university labs, legged platforms and embedded developer resources.</p>
-        </a>
-        <a class="research-region" href="#library" id="singapore-sources" data-library-region="singapore">
-          <h4>Singapore</h4>
-          <p>NUS and NTU research, applied projects and industrial robotics training.</p>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -838,7 +809,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 
       <section class="section" id="library" aria-labelledby="library-title">
         <div class="section-head">
-          <div><h2 id="library-title">Source library</h2><p>Choose an engineering subject, then narrow by topic, resource type or publisher region.</p></div>
+          <div><h2 id="library-title">Source library</h2><p>Choose an engineering subject, then narrow by topic or resource type.</p></div>
         </div>
         <div class="library-panel" hidden>
           <details class="collection-menu" open>
@@ -865,7 +836,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             </div>
             <p class="library-guide" id="source-guide" hidden></p>
             <div class="library-controls">
-              <label for="source-query" class="source-query-field"><span id="source-query-label">Search sources</span>
+              <label for="source-query"><span id="source-query-label">Search sources</span>
                 <input id="source-query" type="search" placeholder="Try TensorRT, MIT, AMCL or LeRobot">
               </label>
               <label for="source-kind">Resource type
@@ -881,13 +852,6 @@ progress::-moz-progress-bar { background: var(--teal); }
                   <option value="Engineering hub">Engineering hubs</option>
                   <option value="Research collection">Research collections</option>
                   <option value="Hardware guide">Hardware guides</option>
-                </select>
-              </label>
-              <label for="source-region">Publisher region
-                <select id="source-region">
-                  <option value="">All publishers</option>
-                  <option value="china">China</option>
-                  <option value="singapore">Singapore</option>
                 </select>
               </label>
             </div>
@@ -1104,7 +1068,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <summary>Firmware &amp; real-time systems</summary>
             <p>Build a timestamped MCU sensor node, then measure scheduling jitter and test watchdog and update behavior.</p>
             <ul class="reading">
-              <li data-kind="Docs" data-regions="china">
+              <li data-kind="Docs">
                 <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/">ESP-IDF programming guide ↗</a>
                 <small>Espressif · Docs</small>
                 <span class="source-note">Bring up a board and build a timer, UART or I²C example.</span>
@@ -1129,12 +1093,12 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>STMicroelectronics · Engineering hub</small>
                 <span class="source-note">Find MCU datasheets, application notes and firmware examples.</span>
               </li>
-              <li data-kind="Engineering hub" data-topics="hardware-engineering" data-regions="china">
+              <li data-kind="Engineering hub" data-topics="hardware-engineering">
                 <a href="https://developer.espressif.com/pages/resources/">Espressif developer resources ↗</a>
                 <small>Espressif · Engineering hub</small>
                 <span class="source-note">Find ESP-IDF, training and development tools.</span>
               </li>
-              <li data-kind="Hardware guide" data-topics="hardware-engineering" data-regions="china">
+              <li data-kind="Hardware guide" data-topics="hardware-engineering">
                 <a href="https://www.espressif.com/en/products/devkits">ESP development kits ↗</a>
                 <small>Espressif · Hardware guide</small>
                 <span class="source-note">Find the board pinout, schematic and supported ESP-IDF target.</span>
@@ -1256,7 +1220,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>StachnissLab · University of Bonn · Course</small>
                 <span class="source-note">Study camera geometry, image correspondences, estimation and bundle adjustment.</span>
               </li>
-              <li data-kind="Course" data-topics="industry" data-regions="singapore">
+              <li data-kind="Course" data-topics="industry">
                 <a href="https://www.tp.edu.sg/schools-and-courses/adult-learners/all-courses/short-courses/vision-assisted-robotics.html">Vision-Assisted Robotics</a>
                 <small>Temasek Polytechnic · Singapore · Course</small>
                 <span class="source-note">Review the course outline for integrating machine vision into an industrial robot cell.</span>
@@ -1368,7 +1332,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <summary>Hardware, sensors &amp; actuators</summary>
             <p>Trace power, sensing and communications between the host and a motor or sensor. Pick a documented reference design and compare its interfaces before choosing hardware.</p>
             <ul class="reading">
-              <li data-kind="Hardware guide" data-topics="navigation" data-regions="china">
+              <li data-kind="Hardware guide" data-topics="navigation">
                 <a href="https://www.slamtec.com/en/Lidar">RPLIDAR product and support resources ↗</a>
                 <small>SLAMTEC · Hardware guide</small>
                 <span class="source-note">Check the model, range, interface and data rate against your setup.</span>
@@ -1393,37 +1357,37 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>NASA Jet Propulsion Laboratory · Repository</small>
                 <span class="source-note">Study the mechanical, electrical and software interfaces in a documented rocker-bogie platform.</span>
               </li>
-              <li data-kind="Repository" data-regions="china">
+              <li data-kind="Repository">
                 <a href="https://github.com/unitreerobotics/unitree_sdk2">Unitree SDK 2</a>
                 <small>Unitree Robotics · China · Repository</small>
                 <span class="source-note">Review the official SDK, supported devices and links to model-specific documentation.</span>
               </li>
-              <li data-kind="Docs" data-regions="china">
+              <li data-kind="Docs">
                 <a href="https://developer.deeprobotics.cn/docs/lite3/sdk/">DEEP Robotics Lite3 SDK</a>
                 <small>DEEP Robotics · China · Docs</small>
                 <span class="source-note">Read the developer interface and message definitions for a documented quadruped.</span>
               </li>
-              <li data-kind="Hardware guide" data-regions="china">
+              <li data-kind="Hardware guide">
                 <a href="https://developer.d-robotics.cc/rdk_doc_center/en">D-Robotics RDK resource center</a>
                 <small>D-Robotics · China · Hardware guide</small>
                 <span class="source-note">Check edge-board setup, models and device interfaces for the RDK family.</span>
               </li>
-              <li data-kind="Hardware guide" data-topics="jetson" data-regions="china">
+              <li data-kind="Hardware guide" data-topics="jetson">
                 <a href="https://wiki.seeedstudio.com/NVIDIA_Jetson/">Seeed Studio Jetson wiki</a>
                 <small>Seeed Studio · China · Hardware guide</small>
                 <span class="source-note">Check carrier-specific Jetson setup and peripheral notes against the board model and JetPack version.</span>
               </li>
-              <li data-kind="Hardware guide" data-regions="china">
+              <li data-kind="Hardware guide">
                 <a href="https://wiki.dfrobot.com/">DFRobot documentation</a>
                 <small>DFRobot · China · Hardware guide</small>
                 <span class="source-note">Find sensor datasheets, pinouts and sample code for inexpensive bench experiments.</span>
               </li>
-              <li data-kind="Docs" data-topics="industry" data-regions="china">
+              <li data-kind="Docs" data-topics="industry">
                 <a href="https://developer.dji.com/">DJI developer portal</a>
                 <small>DJI · China · Docs</small>
                 <span class="source-note">Review SDK scope and supported platforms for aerial imaging and field robotics integration.</span>
               </li>
-              <li data-kind="Repository" data-regions="china">
+              <li data-kind="Repository">
                 <a href="https://github.com/loongOpen/OpenLoong-Hardware">OpenLoong hardware</a>
                 <small>OpenLoong project · China · Repository</small>
                 <span class="source-note">Inspect published humanoid design files and identify the mechanical and electrical interfaces.</span>
@@ -1499,12 +1463,12 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Inria and Stack of Tasks contributors · Repository</small>
                 <span class="source-note">Compare rigid-body kinematics, Jacobians and dynamics calculations with your robot model.</span>
               </li>
-              <li data-kind="Research collection" data-topics="industry" data-regions="singapore">
+              <li data-kind="Research collection" data-topics="industry">
                 <a href="https://www.ntu.edu.sg/rrc/home">NTU Robotics Research Centre</a>
                 <small>Nanyang Technological University · Singapore · Research collection</small>
                 <span class="source-note">Browse research groups working on robotics and related systems.</span>
               </li>
-              <li data-kind="Research collection" data-topics="industry" data-regions="singapore">
+              <li data-kind="Research collection" data-topics="industry">
                 <a href="https://www.ntu.edu.sg/cartin/about-us">Centre for Advanced Robotics Technology Innovation</a>
                 <small>NTU Singapore · Research collection</small>
                 <span class="source-note">Study the research programme’s scope and find projects in advanced robotics.</span>
@@ -1555,7 +1519,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>NVIDIA Research · Repository</small>
                 <span class="source-note">Inspect whole-body simulation environments and their demonstration generation workflow.</span>
               </li>
-              <li data-kind="Repository" data-topics="vla" data-regions="china">
+              <li data-kind="Repository" data-topics="vla">
                 <a href="https://github.com/AgibotTech/genie_sim">AgiBot Genie Sim</a>
                 <small>AgiBot · China · Repository</small>
                 <span class="source-note">Inspect the simulation platform, task configuration and data collection pipeline.</span>
@@ -1718,12 +1682,12 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Robotic Systems Lab · ETH Zürich · Research collection</small>
                 <span class="source-note">Read how the research team models locomotion and evaluates quadrupeds in challenging terrain.</span>
               </li>
-              <li data-kind="Research collection" data-regions="singapore">
+              <li data-kind="Research collection">
                 <a href="https://nrp.gov.sg/capability-development/project-highlights/">National Robotics Programme project highlights</a>
                 <small>National Robotics Programme · Singapore · Research collection</small>
                 <span class="source-note">Browse applied robotics projects and identify which institutions and use cases they involve.</span>
               </li>
-              <li data-kind="Docs" data-regions="singapore">
+              <li data-kind="Docs">
                 <a href="https://www.singhealth.com.sg/news/robotics/romi-h-empanelment-programme-2026">RoMi-H hospital robot interoperability</a>
                 <small>SingHealth · Singapore · Docs</small>
                 <span class="source-note">Read what an applied programme asks vendors to demonstrate for shared infrastructure and fleet integration.</span>
@@ -1759,7 +1723,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Universal Robots and ROS-Industrial contributors · Repository</small>
                 <span class="source-note">Study hardware interfaces, calibration, controllers and supported ROS distributions.</span>
               </li>
-              <li data-kind="Research collection" data-topics="control" data-regions="singapore">
+              <li data-kind="Research collection" data-topics="control">
                 <a href="https://cde.nus.edu.sg/research-centres-and-facilities/advanced-robotics-centre-arc/">NUS Advanced Robotics Centre</a>
                 <small>National University of Singapore · Research collection</small>
                 <span class="source-note">Find university research groups and follow their robotics projects and publications.</span>
@@ -1810,12 +1774,12 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Figure · Engineering article</small>
                 <span class="source-note">Study the stated separation between semantic reasoning and learned control, and note the published evaluation scope.</span>
               </li>
-              <li data-kind="Research collection" data-regions="china">
+              <li data-kind="Research collection">
                 <a href="https://iiis.tsinghua.edu.cn/en/Research/Research_Groups/Tsinghua_Embodied_AI_Lab.htm">Tsinghua Embodied AI Lab</a>
                 <small>Tsinghua University · China · Research collection</small>
                 <span class="source-note">Browse embodied intelligence research from the lab and follow its paper or code links.</span>
               </li>
-              <li data-kind="Repository" data-regions="china">
+              <li data-kind="Repository">
                 <a href="https://github.com/AgibotTech">AgiBot open-source projects</a>
                 <small>AgiBot · China · Repository</small>
                 <span class="source-note">Find project-specific simulation and hardware releases and read each repository’s scope and license.</span>
@@ -1846,17 +1810,17 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>DROID research collaborators · Dataset</small>
                 <span class="source-note">Compare a real-world manipulation corpus with the tasks and hardware in your own project.</span>
               </li>
-              <li data-kind="Dataset" data-topics="vla" data-regions="china">
+              <li data-kind="Dataset" data-topics="vla">
                 <a href="https://rh20t.github.io/">RH20T</a>
                 <small>Shanghai Jiao Tong University and collaborators · China · Dataset</small>
                 <span class="source-note">Inspect RGB-D, force, audio and action modalities before deciding what your model can use.</span>
               </li>
-              <li data-kind="Dataset" data-topics="vla" data-regions="china">
+              <li data-kind="Dataset" data-topics="vla">
                 <a href="https://x-humanoid-robomind.github.io/">RoboMIND</a>
                 <small>Beijing Humanoid Robot Innovation Center and collaborators · China · Dataset</small>
                 <span class="source-note">Study multi-embodiment collection, task annotations, and the available success and failure demonstrations.</span>
               </li>
-              <li data-kind="Dataset" data-topics="vla" data-regions="china">
+              <li data-kind="Dataset" data-topics="vla">
                 <a href="https://github.com/OpenDriveLab/AgiBot-World">AgiBot World</a>
                 <small>AgiBot and OpenDriveLab · China · Dataset</small>
                 <span class="source-note">Inspect the project’s demonstrations, formats, and evaluation materials.</span>
@@ -1871,7 +1835,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>LIBERO research team · Repository</small>
                 <span class="source-note">Compare simulation results using the same task suite, starting conditions, and evaluation protocol.</span>
               </li>
-              <li data-kind="Repository" data-topics="vla" data-regions="china">
+              <li data-kind="Repository" data-topics="vla">
                 <a href="https://github.com/2toINF/X-VLA">X-VLA source and checkpoints</a>
                 <small>Tsinghua AIR, Shanghai AI Lab and collaborators · China · Repository</small>
                 <span class="source-note">Compare soft prompts and embodiment-specific action interfaces with other VLA implementations.</span>
@@ -2048,7 +2012,6 @@ progress::-moz-progress-bar { background: var(--teal); }
   const search = document.querySelector("#source-query");
   const searchLabel = document.querySelector("#source-query-label");
   const kind = document.querySelector("#source-kind");
-  const region = document.querySelector("#source-region");
   const sourceCount = document.querySelector("#source-count");
   const guide = document.querySelector("#source-guide");
   const list = document.querySelector("#source-list");
@@ -2057,7 +2020,6 @@ progress::-moz-progress-bar { background: var(--teal); }
   const topicList = document.querySelector("#source-topics");
   const caseScope = document.querySelector("#case-source-scope");
   const kindNames = new Map([...kind.options].map(option => [option.value, option.textContent]));
-  const regionNames = new Map([...region.options].map(option => [option.value, option.textContent]));
   const subjects = new Map(domainButtons.filter(button => button.dataset.domain).map(button => [
     button.dataset.domain,
     {title: button.firstElementChild.textContent, topics: button.dataset.domainTopics.split(" ")},
@@ -2091,7 +2053,7 @@ progress::-moz-progress-bar { background: var(--teal); }
     return url.href;
   }
 
-  function addSource(item, sourceTopics, sourceRegions = [], sourceCases = [], stage = "") {
+  function addSource(item, sourceTopics, sourceCases = [], stage = "") {
     const link = item.matches("a") ? item : item.querySelector("a");
     const key = sourceURL(link);
     if (!sources.has(key)) {
@@ -2102,12 +2064,11 @@ progress::-moz-progress-bar { background: var(--teal); }
       sources.set(key, {
         link, publisher, kind: classification,
         note: item.querySelector(".source-note")?.textContent || "",
-        topics: new Set(), regions: new Set(), cases: new Set(), stages: new Set(),
+        topics: new Set(), cases: new Set(), stages: new Set(),
       });
     }
     const source = sources.get(key);
     sourceTopics.forEach(value => source.topics.add(value));
-    sourceRegions.forEach(value => source.regions.add(value));
     sourceCases.forEach(value => source.cases.add(value));
     if (stage) source.stages.add(stage);
   }
@@ -2116,7 +2077,7 @@ progress::-moz-progress-bar { background: var(--teal); }
     const topic = group.dataset.topic;
     topics.set(topic, {name: group.querySelector("summary").textContent, guide: group.querySelector("p").textContent});
     group.querySelectorAll(".reading li").forEach(item => {
-      addSource(item, [topic, ...words(item.dataset.topics)], words(item.dataset.regions), words(item.dataset.cases));
+      addSource(item, [topic, ...words(item.dataset.topics)], words(item.dataset.cases));
     });
   });
   stages.forEach(stage => {
@@ -2125,13 +2086,12 @@ progress::-moz-progress-bar { background: var(--teal); }
       const link = item.querySelector("a");
       const key = sourceURL(link);
       const url = new URL(key);
-      const regions = words(item.dataset.alsoIn).filter(tag => regionNames.has(tag));
       let tags = stageTopics[stage.id];
       if (stage.id === "foundation" && url.hostname === "docs.ros.org") tags = ["ros"];
       if (stage.id === "production" && (url.hostname.endsWith(".espressif.com") || url.hostname === "arm-software.github.io")) tags = ["production"];
       if (stage.id === "production" && url.hostname === "docs.ros.org") tags = ["ros", "production"];
       if (stage.id === "vla" && item.dataset.kind === "Dataset") tags = ["datasets", "vla"];
-      addSource(item, sources.has(key) ? [] : tags, regions, [], stageName);
+      addSource(item, sources.has(key) ? [] : tags, [], stageName);
     });
   });
   document.querySelectorAll(".inline-links a").forEach(link => addSource(link, ["deployment"]));
@@ -2209,32 +2169,28 @@ progress::-moz-progress-bar { background: var(--teal); }
   }
 
   function updateLibrary() {
-    const selectedRegion = region.value;
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const matches = allSources.filter(source => {
       if (kind.value && source.kind !== kind.value) return false;
-      if (selectedRegion && !source.regions.has(selectedRegion)) return false;
       if (caseStudy && !source.cases.has(caseStudy)) return false;
       if (topic ? !source.topics.has(topic) : !inSubject(source, subject)) return false;
       const descriptions = [
         source.link.textContent, source.publisher, source.note, ...source.stages,
         ...[...source.topics].map(key => topics.get(key)?.name),
-        ...[...source.regions].map(key => regionNames.get(key)),
         ...[...source.cases].map(key => cases.get(key)?.title),
       ];
       const searchable = descriptions.join(" ").toLowerCase();
       return terms.every(term => searchable.includes(term));
     });
-    const shown = expanded || topic || caseStudy || selectedRegion ? matches : matches.slice(0, pageSize);
+    const shown = expanded || topic || caseStudy ? matches : matches.slice(0, pageSize);
     const count = matches.length;
     displayResults(shown);
     sourceTitle.textContent = caseStudy ? `${cases.get(caseStudy).title} sources`
-      : subject ? subjects.get(subject).title
-      : selectedRegion ? `${regionNames.get(selectedRegion)} sources` : "All sources";
+      : subjects.get(subject)?.title || "All sources";
     sourceCount.textContent = count === 0 ? "No sources match these filters."
       : shown.length < count ? `Showing ${shown.length} of ${count} sources`
       : `${count} ${count === 1 ? "source" : "sources"}`;
-    more.hidden = Boolean(topic || caseStudy || selectedRegion) || count <= pageSize;
+    more.hidden = Boolean(topic || caseStudy) || count <= pageSize;
     more.textContent = expanded ? "Show fewer sources" : "Show all matching sources";
     more.setAttribute("aria-expanded", String(expanded));
   }
@@ -2290,10 +2246,10 @@ progress::-moz-progress-bar { background: var(--teal); }
   const syncCategoryMenu = () => { menu.open = !compactLibrary.matches; };
   compactLibrary.addEventListener("change", syncCategoryMenu);
   syncCategoryMenu();
-  [kind, region].forEach(field => field.addEventListener("change", () => {
+  kind.addEventListener("change", () => {
     expanded = false;
     updateLibrary();
-  }));
+  });
   search.addEventListener("input", updateLibrary);
   more.addEventListener("click", () => {
     expanded = !expanded;
@@ -2304,12 +2260,11 @@ progress::-moz-progress-bar { background: var(--teal); }
     selectSubject(subject);
     topicList.querySelector("button")?.focus({preventScroll: true});
   });
-  document.querySelectorAll("[data-library-domain], [data-library-topic], [data-library-case], [data-library-region]").forEach(link => {
+  document.querySelectorAll("[data-library-domain], [data-library-topic], [data-library-case]").forEach(link => {
     link.addEventListener("click", () => {
       const target = link.dataset;
       kind.value = "";
       search.value = "";
-      region.value = target.libraryRegion || "";
       const subjectKey = target.libraryDomain || topicSubjects.get(target.libraryTopic) || cases.get(target.libraryCase)?.subject || "";
       selectSubject(subjectKey, target.libraryTopic, target.libraryCase);
     });
